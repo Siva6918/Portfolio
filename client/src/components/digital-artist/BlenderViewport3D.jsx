@@ -1,127 +1,192 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { RotateCw, ZoomIn, ZoomOut, RefreshCw, Box } from 'lucide-react';
 
-// Procedural 3D quad-mesh builder (lathe revolution around Y axis)
-function buildLatheMesh(profile, segments = 20, colorFn = null) {
-  const verts = [];
-  const faces = [];
-  const ringCount = profile.length;
+// Helper to append a transformed box (8 verts, 6 quad faces) into a mesh
+function addBox(verts, faces, cx, cy, cz, sx, sy, sz, color, tag = 'body') {
+  const hx = sx * 0.5;
+  const hy = sy * 0.5;
+  const hz = sz * 0.5;
+  const base = verts.length;
 
-  for (let i = 0; i < ringCount; i++) {
-    const [r, y, tag] = profile[i];
-    for (let j = 0; j < segments; j++) {
-      const theta = (j / segments) * Math.PI * 2;
-      verts.push({
-        x: Math.cos(theta) * r,
-        y,
-        z: Math.sin(theta) * r,
-        tag: tag || 'body',
-      });
+  verts.push(
+    { x: cx - hx, y: cy - hy, z: cz - hz },
+    { x: cx + hx, y: cy - hy, z: cz - hz },
+    { x: cx + hx, y: cy + hy, z: cz - hz },
+    { x: cx - hx, y: cy + hy, z: cz - hz },
+    { x: cx - hx, y: cy - hy, z: cz + hz },
+    { x: cx + hx, y: cy - hy, z: cz + hz },
+    { x: cx + hx, y: cy + hy, z: cz + hz },
+    { x: cx - hx, y: cy + hy, z: cz + hz }
+  );
+
+  // Winding order outward
+  const boxFaces = [
+    [base + 0, base + 3, base + 2, base + 1], // back (-Z)
+    [base + 4, base + 5, base + 6, base + 7], // front (+Z)
+    [base + 0, base + 1, base + 5, base + 4], // bottom (-Y)
+    [base + 3, base + 7, base + 6, base + 2], // top (+Y)
+    [base + 0, base + 4, base + 7, base + 3], // left (-X)
+    [base + 1, base + 2, base + 6, base + 5], // right (+X)
+  ];
+
+  for (const idx of boxFaces) {
+    faces.push({ idx, color, tag });
+  }
+}
+
+// Helper to append a cylinder/wheel oriented along X, Y, or Z
+function addCylinder(verts, faces, cx, cy, cz, radius, length, axis, segments, color, tag = 'body') {
+  const half = length * 0.5;
+  const start = verts.length;
+
+  for (let ring = 0; ring < 2; ring++) {
+    const d = ring === 0 ? -half : half;
+    for (let i = 0; i < segments; i++) {
+      const a = (i / segments) * Math.PI * 2;
+      const c = Math.cos(a) * radius;
+      const s = Math.sin(a) * radius;
+      if (axis === 'x') verts.push({ x: cx + d, y: cy + c, z: cz + s });
+      else if (axis === 'z') verts.push({ x: cx + c, y: cy + s, z: cz + d });
+      else verts.push({ x: cx + c, y: cy + d, z: cz + s });
     }
   }
 
-  for (let i = 0; i < ringCount - 1; i++) {
-    for (let j = 0; j < segments; j++) {
-      const nextJ = (j + 1) % segments;
-      const a = i * segments + j;
-      const b = i * segments + nextJ;
-      const c = (i + 1) * segments + nextJ;
-      const d = (i + 1) * segments + j;
-      const tag = profile[i][2] || 'body';
-      const baseColor = colorFn ? colorFn(tag, i, j) : [194, 89, 63];
-      faces.push({ idx: [a, b, c, d], color: baseColor, tag });
-    }
+  for (let i = 0; i < segments; i++) {
+    const next = (i + 1) % segments;
+    const a = start + i;
+    const b = start + next;
+    const c = start + segments + next;
+    const d = start + segments + i;
+    faces.push({ idx: [a, b, c, d], color, tag });
   }
 
-  return { verts, faces, quads: faces.length, vertCount: verts.length };
+  // End caps (triangulated as quads/fans from center)
+  const c0 = verts.length;
+  verts.push(
+    axis === 'x'
+      ? { x: cx - half, y: cy, z: cz }
+      : axis === 'z'
+        ? { x: cx, y: cy, z: cz - half }
+        : { x: cx, y: cy - half, z: cz }
+  );
+  const c1 = verts.length;
+  verts.push(
+    axis === 'x'
+      ? { x: cx + half, y: cy, z: cz }
+      : axis === 'z'
+        ? { x: cx, y: cy, z: cz + half }
+        : { x: cx, y: cy + half, z: cz }
+  );
+
+  for (let i = 0; i < segments; i += 2) {
+    const n1 = (i + 1) % segments;
+    const n2 = (i + 2) % segments;
+    faces.push({ idx: [c0, start + n2, start + n1, start + i], color, tag });
+    faces.push({
+      idx: [c1, start + segments + i, start + segments + n1, start + segments + n2],
+      color,
+      tag,
+    });
+  }
 }
 
 const MODELS = {
-  vessel: {
-    id: 'vessel',
-    name: 'Terracotta Apothecary Vessel',
-    software: 'Blender 4.2 · Quad Topology + NPR Shader',
-    build: () =>
-      buildLatheMesh(
-        [
-          [0.01, -1.15, 'base'],
-          [0.52, -1.15, 'base'],
-          [0.64, -0.95, 'body'],
-          [0.86, -0.45, 'body'],
-          [0.90, 0.05, 'body'],
-          [0.74, 0.45, 'body'],
-          [0.42, 0.68, 'neck'],
-          [0.48, 0.80, 'rim'],
-          [0.38, 0.82, 'rim'],
-          [0.44, 0.94, 'lid'],
-          [0.24, 1.06, 'lid'],
-          [0.14, 1.18, 'knob'],
-          [0.01, 1.22, 'knob'],
-        ],
-        22,
-        (tag) => {
-          if (tag === 'lid' || tag === 'knob') return [218, 165, 92];
-          if (tag === 'rim') return [229, 220, 203];
-          return [194, 89, 63];
-        }
-      ),
+  character: {
+    id: 'character',
+    name: 'Stylized Courier Character',
+    software: 'Blender 4.2 · Stylized Character Blockout & NPR',
+    build: () => {
+      const verts = [];
+      const faces = [];
+      // Boots & Legs
+      addBox(verts, faces, -0.22, -0.92, 0.04, 0.24, 0.22, 0.34, [62, 54, 52], 'boots');
+      addBox(verts, faces, 0.22, -0.92, 0.04, 0.24, 0.22, 0.34, [62, 54, 52], 'boots');
+      addBox(verts, faces, -0.22, -0.56, 0, 0.20, 0.50, 0.22, [61, 107, 88], 'legs');
+      addBox(verts, faces, 0.22, -0.56, 0, 0.20, 0.50, 0.22, [61, 107, 88], 'legs');
+      // Torso & Jacket
+      addBox(verts, faces, 0, -0.02, 0, 0.68, 0.62, 0.38, [194, 89, 63], 'torso');
+      addBox(verts, faces, 0, -0.28, 0, 0.72, 0.12, 0.42, [218, 165, 92], 'belt');
+      // Backpack
+      addBox(verts, faces, 0, 0.04, -0.30, 0.48, 0.52, 0.22, [139, 90, 43], 'pack');
+      addBox(verts, faces, 0, 0.34, -0.30, 0.32, 0.12, 0.16, [245, 178, 72], 'pack');
+      // Arms & Gloves
+      addBox(verts, faces, -0.48, 0.02, 0.02, 0.18, 0.50, 0.20, [194, 89, 63], 'arms');
+      addBox(verts, faces, 0.48, 0.02, 0.02, 0.18, 0.50, 0.20, [194, 89, 63], 'arms');
+      addBox(verts, faces, -0.48, -0.28, 0.06, 0.20, 0.16, 0.22, [229, 220, 203], 'gloves');
+      addBox(verts, faces, 0.48, -0.28, 0.06, 0.20, 0.16, 0.22, [229, 220, 203], 'gloves');
+      // Stylized Head, Hood & Visor
+      addBox(verts, faces, 0, 0.62, 0.02, 0.54, 0.52, 0.50, [229, 205, 182], 'head');
+      addBox(verts, faces, 0, 0.90, -0.02, 0.60, 0.18, 0.56, [48, 54, 66], 'hair');
+      addBox(verts, faces, 0, 0.66, 0.28, 0.42, 0.16, 0.08, [74, 168, 194], 'visor');
+      // Antenna / Ear pods
+      addCylinder(verts, faces, -0.30, 0.66, 0.02, 0.10, 0.08, 'x', 10, [245, 178, 72], 'accent');
+      addCylinder(verts, faces, 0.30, 0.66, 0.02, 0.10, 0.08, 'x', 10, [245, 178, 72], 'accent');
+      return { verts, faces, quads: faces.length, vertCount: verts.length };
+    },
   },
-  lantern: {
-    id: 'lantern',
-    name: 'Ceramic & Timber Lantern',
-    software: 'Cinema 4D / Blender · Faceted LookDev',
-    build: () =>
-      buildLatheMesh(
-        [
-          [0.01, -1.15, 'timber'],
-          [0.68, -1.15, 'timber'],
-          [0.72, -0.98, 'timber'],
-          [0.56, -0.90, 'ceramic'],
-          [0.58, -0.15, 'glow'],
-          [0.58, 0.42, 'glow'],
-          [0.64, 0.48, 'timber'],
-          [0.88, 0.62, 'roof'],
-          [0.52, 0.92, 'roof'],
-          [0.20, 1.12, 'brass'],
-          [0.01, 1.20, 'brass'],
-        ],
-        8,
-        (tag) => {
-          if (tag === 'glow') return [245, 178, 72];
-          if (tag === 'timber' || tag === 'roof') return [124, 82, 52];
-          if (tag === 'brass') return [212, 168, 86];
-          return [61, 107, 88];
-        }
-      ),
+  vehicle: {
+    id: 'vehicle',
+    name: 'Stylized Scout Rover Vehicle',
+    software: 'Blender 4.2 · Hard-Surface Vehicle + Clean Topology',
+    build: () => {
+      const verts = [];
+      const faces = [];
+      // Main Chassis & Bumper
+      addBox(verts, faces, 0, -0.26, 0, 1.08, 0.36, 1.88, [194, 89, 63], 'chassis');
+      addBox(verts, faces, 0, -0.34, 0.98, 1.02, 0.18, 0.18, [56, 54, 60], 'bumper');
+      addBox(verts, faces, 0, -0.34, -0.98, 1.02, 0.18, 0.18, [56, 54, 60], 'bumper');
+      // Cabin & Windshield
+      addBox(verts, faces, 0, 0.16, -0.08, 0.88, 0.48, 1.06, [229, 220, 203], 'cabin');
+      addBox(verts, faces, 0, 0.16, 0.46, 0.78, 0.34, 0.06, [74, 168, 194], 'glass');
+      addBox(verts, faces, 0, 0.16, -0.62, 0.78, 0.30, 0.06, [74, 168, 194], 'glass');
+      // Roof Rack & Cargo
+      addBox(verts, faces, 0, 0.44, -0.10, 0.76, 0.08, 0.84, [61, 107, 88], 'rack');
+      addBox(verts, faces, -0.16, 0.54, -0.18, 0.32, 0.16, 0.44, [218, 165, 92], 'cargo');
+      addBox(verts, faces, 0.20, 0.52, -0.04, 0.24, 0.12, 0.32, [139, 90, 43], 'cargo');
+      // Headlights
+      addCylinder(verts, faces, -0.34, -0.20, 0.95, 0.10, 0.08, 'z', 10, [250, 210, 95], 'light');
+      addCylinder(verts, faces, 0.34, -0.20, 0.95, 0.10, 0.08, 'z', 10, [250, 210, 95], 'light');
+      // 4 Chunky Stylized Wheels + Hubs
+      const wheelCoords = [
+        [-0.60, -0.44, 0.58],
+        [0.60, -0.44, 0.58],
+        [-0.60, -0.44, -0.58],
+        [0.60, -0.44, -0.58],
+      ];
+      for (const [wx, wy, wz] of wheelCoords) {
+        addCylinder(verts, faces, wx, wy, wz, 0.32, 0.24, 'x', 14, [38, 36, 42], 'tire');
+        addCylinder(verts, faces, wx + (wx < 0 ? -0.04 : 0.04), wy, wz, 0.16, 0.20, 'x', 10, [218, 165, 92], 'rim');
+      }
+      return { verts, faces, quads: faces.length, vertCount: verts.length };
+    },
   },
-  telescope: {
-    id: 'telescope',
-    name: 'Brass & Timber Telescope',
-    software: '3ds Max / Blender · Hard-Surface Stylized',
-    build: () =>
-      buildLatheMesh(
-        [
-          [0.01, -1.25, 'brass'],
-          [0.22, -1.25, 'brass'],
-          [0.26, -0.95, 'timber'],
-          [0.32, -0.35, 'timber'],
-          [0.36, -0.32, 'brass'],
-          [0.36, -0.22, 'brass'],
-          [0.42, 0.35, 'timber'],
-          [0.48, 0.38, 'brass'],
-          [0.48, 0.50, 'brass'],
-          [0.56, 1.05, 'timber'],
-          [0.60, 1.12, 'brass'],
-          [0.54, 1.18, 'lens'],
-          [0.01, 1.16, 'lens'],
-        ],
-        16,
-        (tag) => {
-          if (tag === 'brass') return [214, 166, 78];
-          if (tag === 'lens') return [74, 134, 152];
-          return [139, 90, 43];
-        }
-      ),
+  drone: {
+    id: 'drone',
+    name: 'Stylized Companion Mecha-Bot',
+    software: 'Blender 4.2 / C4D · Sub-D Prop & Rigging Prep',
+    build: () => {
+      const verts = [];
+      const faces = [];
+      // Hover Thruster Base
+      addCylinder(verts, faces, 0, -0.78, 0, 0.34, 0.26, 'y', 14, [56, 54, 60], 'thruster');
+      addCylinder(verts, faces, 0, -0.94, 0, 0.22, 0.10, 'y', 12, [245, 178, 72], 'glow');
+      // Armored Core Body
+      addBox(verts, faces, 0, -0.16, 0, 0.86, 0.84, 0.78, [61, 107, 88], 'shell');
+      addBox(verts, faces, 0, 0.28, 0, 0.72, 0.16, 0.64, [229, 220, 203], 'cap');
+      // Front Optic Visor & Lens
+      addBox(verts, faces, 0, -0.04, 0.41, 0.64, 0.34, 0.08, [34, 32, 38], 'visor');
+      addCylinder(verts, faces, -0.14, -0.04, 0.45, 0.10, 0.08, 'z', 12, [245, 178, 72], 'optic');
+      addCylinder(verts, faces, 0.14, -0.04, 0.45, 0.10, 0.08, 'z', 12, [245, 178, 72], 'optic');
+      // Side Stabilizer Pods & Arms
+      addCylinder(verts, faces, -0.54, -0.10, 0, 0.22, 0.22, 'x', 12, [194, 89, 63], 'pod');
+      addCylinder(verts, faces, 0.54, -0.10, 0, 0.22, 0.22, 'x', 12, [194, 89, 63], 'pod');
+      addBox(verts, faces, -0.62, -0.42, 0.08, 0.16, 0.44, 0.16, [218, 165, 92], 'arm');
+      addBox(verts, faces, 0.62, -0.42, 0.08, 0.16, 0.44, 0.16, [218, 165, 92], 'arm');
+      // Dual Top Antennas
+      addBox(verts, faces, -0.22, 0.56, -0.10, 0.06, 0.42, 0.06, [218, 165, 92], 'antenna');
+      addBox(verts, faces, 0.22, 0.56, -0.10, 0.06, 0.42, 0.06, [218, 165, 92], 'antenna');
+      return { verts, faces, quads: faces.length, vertCount: verts.length };
+    },
   },
 };
 
@@ -134,12 +199,12 @@ const SHADING_MODES = [
 
 const BlenderViewport3D = () => {
   const canvasRef = useRef(null);
-  const [modelKey, setModelKey] = useState('vessel');
+  const [modelKey, setModelKey] = useState('character');
   const [shading, setShading] = useState('npr');
   const [autoRotate, setAutoRotate] = useState(true);
   const [zoom, setZoom] = useState(1);
 
-  const rotRef = useRef({ rx: 0.34, ry: 0.65 });
+  const rotRef = useRef({ rx: 0.26, ry: 0.58 });
   const dragRef = useRef({ active: false, lastX: 0, lastY: 0 });
   const zoomRef = useRef(1);
   zoomRef.current = zoom;
@@ -156,7 +221,6 @@ const BlenderViewport3D = () => {
     const w = canvas.width;
     const h = canvas.height;
 
-    // Blender-style dark slate viewport background
     const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.5, w * 0.65);
     bgGrad.addColorStop(0, '#2c2932');
     bgGrad.addColorStop(1, '#18161c');
@@ -168,16 +232,16 @@ const BlenderViewport3D = () => {
     const sinX = Math.sin(rx);
     const cosY = Math.cos(ry);
     const sinY = Math.sin(ry);
-    const scale = Math.min(w, h) * 0.29 * zoomRef.current;
+    const scale = Math.min(w, h) * 0.30 * zoomRef.current;
     const cx = w * 0.5;
-    const cy = h * 0.52;
+    const cy = h * 0.50;
 
     const project = (vx, vy, vz) => {
       const x1 = vx * cosY - vz * sinY;
       const z1 = vx * sinY + vz * cosY;
       const y2 = vy * cosX - z1 * sinX;
       const z2 = vy * sinX + z1 * cosX;
-      const persp = 4.2 / (4.2 - z2);
+      const persp = 4.6 / (4.6 - z2);
       return {
         sx: cx + x1 * scale * persp,
         sy: cy - y2 * scale * persp,
@@ -188,19 +252,19 @@ const BlenderViewport3D = () => {
       };
     };
 
-    // Blender-style perspective ground grid
+    // Blender ground grid
     ctx.lineWidth = 1;
     for (let g = -4; g <= 4; g++) {
-      const p1 = project(g * 0.45, -1.18, -1.8);
-      const p2 = project(g * 0.45, -1.18, 1.8);
+      const p1 = project(g * 0.48, -1.04, -1.9);
+      const p2 = project(g * 0.48, -1.04, 1.9);
       ctx.strokeStyle = g === 0 ? 'rgba(61, 158, 108, 0.45)' : 'rgba(255, 255, 255, 0.06)';
       ctx.beginPath();
       ctx.moveTo(p1.sx, p1.sy);
       ctx.lineTo(p2.sx, p2.sy);
       ctx.stroke();
 
-      const p3 = project(-1.8, -1.18, g * 0.45);
-      const p4 = project(1.8, -1.18, g * 0.45);
+      const p3 = project(-1.9, -1.04, g * 0.48);
+      const p4 = project(1.9, -1.04, g * 0.48);
       ctx.strokeStyle = g === 0 ? 'rgba(194, 89, 63, 0.5)' : 'rgba(255, 255, 255, 0.06)';
       ctx.beginPath();
       ctx.moveTo(p3.sx, p3.sy);
@@ -210,12 +274,10 @@ const BlenderViewport3D = () => {
 
     const projectedVerts = mesh.verts.map((v) => project(v.x, v.y, v.z));
 
-    // Painter's algorithm depth sort
     const sortedFaces = mesh.faces
       .map((face) => {
         const pts = face.idx.map((i) => projectedVerts[i]);
         const avgZ = (pts[0].z + pts[1].z + pts[2].z + pts[3].z) * 0.25;
-        // Face normal in view space
         const ux = pts[1].wx - pts[0].wx;
         const uy = pts[1].wy - pts[0].wy;
         const uz = pts[1].wz - pts[0].wz;
@@ -233,17 +295,16 @@ const BlenderViewport3D = () => {
       })
       .sort((a, b) => a.avgZ - b.avgZ);
 
-    // Warm top-left key light direction
-    const lx = -0.55;
-    const ly = 0.65;
+    const lx = -0.52;
+    const ly = 0.68;
     const lz = 0.52;
 
     for (const item of sortedFaces) {
       const { face, pts, nx, ny, nz } = item;
-      if (shading !== 'wireframe' && nz < -0.18) continue;
+      if (shading !== 'wireframe' && nz < -0.15) continue;
 
       const dot = Math.max(0, nx * lx + ny * ly + nz * lz);
-      const rim = Math.pow(Math.max(0, 1 - Math.abs(nz)), 2.2) * 0.32;
+      const rim = Math.pow(Math.max(0, 1 - Math.abs(nz)), 2.1) * 0.30;
 
       ctx.beginPath();
       ctx.moveTo(pts[0].sx, pts[0].sy);
@@ -253,47 +314,48 @@ const BlenderViewport3D = () => {
       ctx.closePath();
 
       if (shading === 'wireframe') {
-        ctx.fillStyle = 'rgba(24, 22, 28, 0.18)';
+        ctx.fillStyle = 'rgba(24, 22, 28, 0.16)';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(245, 158, 11, 0.65)';
-        ctx.lineWidth = 0.9;
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.70)';
+        ctx.lineWidth = 1;
         ctx.stroke();
       } else if (shading === 'clay') {
-        const shade = 0.32 + dot * 0.68 + rim * 0.4;
+        const shade = 0.36 + dot * 0.64 + rim * 0.35;
         const r = Math.min(255, Math.round(188 * shade));
         const g = Math.min(255, Math.round(142 * shade));
         const b = Math.min(255, Math.round(122 * shade));
         ctx.fillStyle = `rgb(${r},${g},${b})`;
         ctx.fill();
-        ctx.strokeStyle = 'rgba(30,27,24,0.16)';
-        ctx.lineWidth = 0.5;
+        ctx.strokeStyle = 'rgba(30,27,24,0.22)';
+        ctx.lineWidth = 0.7;
         ctx.stroke();
       } else if (shading === 'npr') {
-        // Quantized 3-band cel shading
-        const band = dot > 0.62 ? 1.05 : dot > 0.25 ? 0.74 : 0.45;
+        const band = dot > 0.58 ? 1.05 : dot > 0.22 ? 0.76 : 0.48;
         const [br, bg, bb] = face.color;
-        const r = Math.min(255, Math.round(br * band + rim * 70));
-        const g = Math.min(255, Math.round(bg * band + rim * 45));
+        const r = Math.min(255, Math.round(br * band + rim * 65));
+        const g = Math.min(255, Math.round(bg * band + rim * 42));
         const b = Math.min(255, Math.round(bb * band + rim * 20));
         ctx.fillStyle = `rgb(${r},${g},${b})`;
         ctx.fill();
-        ctx.strokeStyle = nz < 0.32 ? 'rgba(20, 16, 14, 0.85)' : 'rgba(20, 16, 14, 0.15)';
-        ctx.lineWidth = nz < 0.32 ? 1.2 : 0.4;
+        ctx.strokeStyle = 'rgba(18, 14, 12, 0.78)';
+        ctx.lineWidth = nz < 0.35 ? 1.5 : 0.8;
         ctx.stroke();
       } else {
-        // LookDev smooth shading + specular highlight
-        const spec = Math.pow(dot, 12) * 85;
-        const shade = 0.38 + dot * 0.68;
+        const spec = Math.pow(dot, 12) * 80;
+        const shade = 0.40 + dot * 0.66;
         const [br, bg, bb] = face.color;
-        const r = Math.min(255, Math.round(br * shade + spec + rim * 55));
-        const g = Math.min(255, Math.round(bg * shade + spec + rim * 40));
-        const b = Math.min(255, Math.round(bb * shade + spec + rim * 25));
+        const r = Math.min(255, Math.round(br * shade + spec + rim * 50));
+        const g = Math.min(255, Math.round(bg * shade + spec + rim * 38));
+        const b = Math.min(255, Math.round(bb * shade + spec + rim * 24));
         ctx.fillStyle = `rgb(${r},${g},${b})`;
         ctx.fill();
+        ctx.strokeStyle = 'rgba(18,16,14,0.12)';
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
       }
     }
 
-    // Top-right X/Y/Z Axis Gizmo
+    // X/Y/Z Axis Gizmo
     const gx = w - 42;
     const gy = 42;
     const gLen = 18;
@@ -374,7 +436,7 @@ const BlenderViewport3D = () => {
         <div className="flex items-center gap-2 flex-wrap">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1E1B18] text-[#F6F1E7] text-[11px] font-semibold">
             <Box className="w-3.5 h-3.5 text-[#f59e0b]" />
-            <span>3D Viewport</span>
+            <span>Blender 3D</span>
           </span>
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Select 3D mesh">
             {Object.values(MODELS).map((m) => (
@@ -438,7 +500,7 @@ const BlenderViewport3D = () => {
         <div className="absolute top-3 left-3 px-3 py-1.5 rounded-lg bg-[#1E1B18]/80 backdrop-blur-sm border border-white/10 text-[11px] text-[#F6F1E7] pointer-events-none">
           <div className="font-semibold">{modelDef.software}</div>
           <div className="text-[10px] text-[#d8d1e0] mt-0.5">
-            Object Mode · Quads: {meshStats.quads} · Verts: {meshStats.vertCount}
+            Object Mode · Faces: {meshStats.quads} · Verts: {meshStats.vertCount}
           </div>
         </div>
 
@@ -476,7 +538,7 @@ const BlenderViewport3D = () => {
           <button
             type="button"
             onClick={() => {
-              rotRef.current = { rx: 0.34, ry: 0.65 };
+              rotRef.current = { rx: 0.26, ry: 0.58 };
               setZoom(1);
             }}
             aria-label="Reset camera"
@@ -488,7 +550,7 @@ const BlenderViewport3D = () => {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 pt-3 text-xs text-[#5C544B]">
-        <span>Drag anywhere to orbit 360° or use Arrow keys · Toggle Wireframe / Clay / NPR Toon / LookDev</span>
+        <span>Drag anywhere to orbit 360° or use Arrow keys · Switch Character, Vehicle & Mecha-Bot</span>
         <span className="text-[#C2593F] font-medium">Personal study / interactive 3D topology</span>
       </div>
     </div>
