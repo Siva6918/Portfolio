@@ -5,12 +5,14 @@ import { useScrollDirection } from '../../hooks/useScrollDirection';
 
 const ROLE_PORTFOLIOS = [
   {
+    emoji: '💻',
     title: 'Software Engineer',
     subtitle: 'MERN · Cloud · AI Architecture',
     href: '/',
     icon: Code2,
   },
   {
+    emoji: '🎨',
     title: 'Digital Imaging & 2D/3D Artist',
     subtitle: 'Photoshop · C4D · 3ds Max · NPR',
     href: '/digital-artist',
@@ -161,35 +163,36 @@ const Navbar = () => {
               );
             })}
 
-            {/* Roles Dropdown Switcher (Atelier Light Theme) */}
+            {/* Portfolio Switcher Dropdown (Atelier Light Theme) */}
             <div className="relative ml-2" ref={rolesRef}>
               <button
                 type="button"
                 onClick={() => setRolesOpen((prev) => !prev)}
                 aria-expanded={rolesOpen}
                 aria-haspopup="menu"
-                className="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 border border-[#C2593F]/50 bg-[#EFE8DA] text-[#C2593F] hover:bg-[#E7DEC9] transition-colors"
+                aria-label="Switch portfolio"
+                title="Switch portfolio"
+                className="px-2.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 border border-[#C2593F]/50 bg-[#EFE8DA] text-[#C2593F] hover:bg-[#E7DEC9] transition-colors"
               >
-                <span>Roles</span>
+                <span aria-hidden="true">🎨</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${rolesOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {rolesOpen && (
                 <div
                   role="menu"
-                  aria-label="Role-specific portfolios"
+                  aria-label="Portfolios"
                   className="absolute right-0 mt-2 w-72 rounded-2xl bg-[#F6F1E7] border border-[#D8CEBE] shadow-xl p-2 z-50"
                 >
                   <div className="px-3 py-1.5 text-[10px] uppercase tracking-widest text-[#6B6257] border-b border-[#D8CEBE] mb-1 font-semibold">
-                    Switch Role Portfolio
+                    ✨ Portfolios
                   </div>
-                  {ROLE_PORTFOLIOS.map((role) => {
-                    const RoleIcon = role.icon;
-                    const current = role.href !== '/';
+                  {ROLE_PORTFOLIOS.map((item) => {
+                    const current = item.href !== '/';
                     return (
                       <Link
-                        key={role.href}
-                        to={role.href}
+                        key={item.href}
+                        to={item.href}
                         role="menuitem"
                         onClick={() => setRolesOpen(false)}
                         className={`flex items-start gap-2.5 p-2.5 rounded-xl transition-colors ${
@@ -198,10 +201,10 @@ const Navbar = () => {
                             : 'hover:bg-[#EFE8DA]/70 text-[#1E1B18]'
                         }`}
                       >
-                        <RoleIcon className="w-4 h-4 text-[#C2593F] mt-0.5 shrink-0" />
+                        <span className="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">{item.emoji}</span>
                         <div className="min-w-0">
-                          <div className="text-xs font-semibold leading-tight">{role.title}</div>
-                          <div className="text-[11px] text-[#6B6257] mt-0.5 truncate">{role.subtitle}</div>
+                          <div className="text-xs font-semibold leading-tight">{item.title}</div>
+                          <div className="text-[11px] text-[#6B6257] mt-0.5 truncate">{item.subtitle}</div>
                         </div>
                       </Link>
                     );
@@ -239,25 +242,22 @@ const Navbar = () => {
         {mobileMenuOpen && (
           <div className="absolute top-full left-0 w-full bg-[#F6F1E7] border-b border-[#D8CEBE] lg:hidden flex flex-col px-6 py-5 space-y-4 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto">
             <div className="text-[11px] uppercase tracking-widest text-[#6B6257] border-b border-[#D8CEBE] pb-2 font-semibold">
-              Switch Role Portfolio
+              ✨ Portfolios
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {ROLE_PORTFOLIOS.map((role) => {
-                const RoleIcon = role.icon;
-                return (
-                  <Link
-                    key={role.href}
-                    to={role.href}
-                    className="p-2.5 rounded-xl border border-[#D8CEBE] bg-[#EFE8DA] text-[#1E1B18] flex items-center gap-2.5"
-                  >
-                    <RoleIcon className="w-4 h-4 text-[#C2593F] shrink-0" />
-                    <div>
-                      <div className="text-xs font-semibold">{role.title}</div>
-                      <div className="text-[10px] text-[#6B6257]">{role.subtitle}</div>
-                    </div>
-                  </Link>
-                );
-              })}
+              {ROLE_PORTFOLIOS.map((item) => (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  className="p-2.5 rounded-xl border border-[#D8CEBE] bg-[#EFE8DA] text-[#1E1B18] flex items-center gap-2.5"
+                >
+                  <span className="text-base leading-none shrink-0" aria-hidden="true">{item.emoji}</span>
+                  <div>
+                    <div className="text-xs font-semibold">{item.title}</div>
+                    <div className="text-[10px] text-[#6B6257]">{item.subtitle}</div>
+                  </div>
+                </Link>
+              ))}
             </div>
             <div className="grid grid-cols-2 gap-2 pt-1">
               {artistSections.map((sec) => (
@@ -353,42 +353,43 @@ const Navbar = () => {
           })}
           </div>
 
-          {/* Roles Dropdown Switcher (outside overflow-x-auto so menu isn't clipped) */}
+          {/* Portfolio Switcher Dropdown (outside overflow-x-auto so menu isn't clipped) */}
           <div className="relative ml-1" ref={rolesRef}>
             <button
               type="button"
               onClick={() => setRolesOpen((prev) => !prev)}
               aria-expanded={rolesOpen}
               aria-haspopup="menu"
-              className={`px-2.5 py-1 rounded-md text-[11px] xl:text-xs font-mono uppercase tracking-wider flex items-center gap-1 border transition-colors ${
+              aria-label="Switch portfolio"
+              title="Switch portfolio"
+              className={`px-2.5 py-1 rounded-md text-[11px] xl:text-xs font-mono flex items-center gap-1 border transition-colors ${
                 location.pathname.startsWith('/digital-artist') || location.pathname.startsWith('/role')
                   ? 'border-marigold/60 bg-marigold/10 text-marigold font-bold'
                   : 'border-[#242834] bg-[#101016] text-iceSilver hover:text-white hover:border-marigold/50'
               }`}
             >
-              <span>ROLES</span>
+              <span aria-hidden="true">💻</span>
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${rolesOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {rolesOpen && (
               <div
                 role="menu"
-                aria-label="Role-specific portfolios"
+                aria-label="Portfolios"
                 className="absolute right-0 mt-2 w-72 rounded-xl bg-[#101016] border border-[#242834] shadow-2xl p-2 z-50"
               >
                 <div className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-widest text-iceSilver-dark border-b border-[#242834] mb-1">
-                  Role Portfolios
+                  ✨ Portfolios
                 </div>
-                {ROLE_PORTFOLIOS.map((role) => {
-                  const RoleIcon = role.icon;
+                {ROLE_PORTFOLIOS.map((item) => {
                   const current =
-                    role.href === '/'
+                    item.href === '/'
                       ? !location.pathname.startsWith('/digital-artist') && !location.pathname.startsWith('/role')
-                      : location.pathname.startsWith(role.href);
+                      : location.pathname.startsWith(item.href);
                   return (
                     <Link
-                      key={role.href}
-                      to={role.href}
+                      key={item.href}
+                      to={item.href}
                       role="menuitem"
                       onClick={() => setRolesOpen(false)}
                       className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
@@ -397,11 +398,11 @@ const Navbar = () => {
                           : 'hover:bg-[#181822] text-iceSilver'
                       }`}
                     >
-                      <RoleIcon className="w-4 h-4 text-marigold mt-0.5 shrink-0" />
+                      <span className="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">{item.emoji}</span>
                       <div className="min-w-0">
-                        <div className="text-xs font-grotesk font-semibold leading-tight">{role.title}</div>
+                        <div className="text-xs font-grotesk font-semibold leading-tight">{item.title}</div>
                         <div className="text-[10px] font-mono text-iceSilver-dark mt-0.5 truncate">
-                          {role.subtitle}
+                          {item.subtitle}
                         </div>
                       </div>
                     </Link>
@@ -446,26 +447,23 @@ const Navbar = () => {
       {mobileMenuOpen && (
         <div className="absolute top-full left-0 w-full bg-[#08080a] border-b border-[#242834] lg:hidden flex flex-col px-6 py-6 space-y-4 shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto">
           <div className="text-xs font-mono text-iceSilver-dark uppercase tracking-widest border-b border-[#242834] pb-2 flex items-center justify-between">
-            <span>Role Portfolios</span>
-            <span className="text-marigold font-bold">SWITCH ROLE</span>
+            <span>✨ Portfolios</span>
+            <span className="text-marigold font-bold">SWITCH</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {ROLE_PORTFOLIOS.map((role) => {
-              const RoleIcon = role.icon;
-              return (
-                <Link
-                  key={role.href}
-                  to={role.href}
-                  className="p-2.5 rounded-lg border border-[#242834] bg-[#101016] text-iceSilver hover:border-marigold flex items-center gap-2.5"
-                >
-                  <RoleIcon className="w-4 h-4 text-marigold shrink-0" />
-                  <div>
-                    <div className="text-xs font-grotesk font-semibold">{role.title}</div>
-                    <div className="text-[10px] font-mono text-iceSilver-dark">{role.subtitle}</div>
-                  </div>
-                </Link>
-              );
-            })}
+            {ROLE_PORTFOLIOS.map((item) => (
+              <Link
+                key={item.href}
+                to={item.href}
+                className="p-2.5 rounded-lg border border-[#242834] bg-[#101016] text-iceSilver hover:border-marigold flex items-center gap-2.5"
+              >
+                <span className="text-base leading-none shrink-0" aria-hidden="true">{item.emoji}</span>
+                <div>
+                  <div className="text-xs font-grotesk font-semibold">{item.title}</div>
+                  <div className="text-[10px] font-mono text-iceSilver-dark">{item.subtitle}</div>
+                </div>
+              </Link>
+            ))}
           </div>
 
           <div className="text-xs font-mono text-iceSilver-dark uppercase tracking-widest border-b border-[#242834] pb-2 flex items-center justify-between">
