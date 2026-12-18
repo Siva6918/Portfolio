@@ -76,7 +76,7 @@ const Navbar = () => {
 
   useEffect(() => {
     if (!isArtist) return;
-    const sectionIds = ['hero', 'gallery', 'retouching', 'variants', 'skills', 'experience', 'workflow', 'credentials', 'contact'];
+    const sectionIds = ['hero', 'viewport3d', 'gallery', 'retouching', 'variants', 'skills', 'experience', 'workflow', 'credentials', 'contact'];
     const onScroll = () => {
       const docH = document.documentElement.scrollHeight - window.innerHeight;
       setScrollPct(docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0);
@@ -96,7 +96,7 @@ const Navbar = () => {
   }, [isArtist]);
 
   const { scrollDirection, isScrolled } = useScrollDirection();
-  
+
   // Navbar background (Atelier navbar stays pinned so clicking sections never hides it)
   const navTransform = isArtist
     ? 'translate-y-0'
@@ -113,6 +113,7 @@ const Navbar = () => {
 
   if (isArtist) {
     const artistSections = [
+      { name: '3D Viewport', href: '#viewport3d' },
       { name: 'Plates', href: '#gallery' },
       { name: 'Retouch Wipe', href: '#retouching' },
       { name: 'Colorways', href: '#variants' },
@@ -123,9 +124,8 @@ const Navbar = () => {
 
     return (
       <nav
-        className={`fixed top-0 w-full z-50 border-b transition-all duration-300 ease-editorial flex items-center ${
-          isScrolled ? 'h-14' : 'h-16'
-        } ${navTransform} ${navBackground}`}
+        className={`fixed top-0 w-full z-50 border-b transition-all duration-300 ease-editorial flex items-center ${isScrolled ? 'h-14' : 'h-16'
+          } ${navTransform} ${navBackground}`}
       >
         <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-4">
           <a
@@ -152,11 +152,10 @@ const Navbar = () => {
                   key={sec.href}
                   href={sec.href}
                   onClick={() => setActiveArtistSection(secId)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                    isCurrent
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${isCurrent
                       ? 'bg-[#C2593F] text-[#F6F1E7] font-semibold shadow-sm'
                       : 'text-[#5C544B] hover:text-[#1E1B18] hover:bg-[#EFE8DA]'
-                  }`}
+                    }`}
                 >
                   {sec.name}
                 </a>
@@ -195,11 +194,10 @@ const Navbar = () => {
                         to={item.href}
                         role="menuitem"
                         onClick={() => setRolesOpen(false)}
-                        className={`flex items-start gap-2.5 p-2.5 rounded-xl transition-colors ${
-                          current
+                        className={`flex items-start gap-2.5 p-2.5 rounded-xl transition-colors ${current
                             ? 'bg-[#EFE8DA] border border-[#C2593F]/40 text-[#1E1B18]'
                             : 'hover:bg-[#EFE8DA]/70 text-[#1E1B18]'
-                        }`}
+                          }`}
                       >
                         <span className="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">{item.emoji}</span>
                         <div className="min-w-0">
@@ -287,7 +285,7 @@ const Navbar = () => {
   return (
     <nav className={`fixed top-0 w-full z-50 border-b transition-all duration-300 ease-editorial flex items-center ${isScrolled ? 'h-14' : 'h-16 lg:h-18'} ${navTransform} ${navBackground}`}>
       <div className="w-full max-w-[1750px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
-        
+
         {/* Logo with Free Fire Flame Vibe */}
         <Link to="/" className="text-base sm:text-lg font-bold font-grotesk tracking-widest text-iceSilver hover:text-marigold transition-colors flex items-center gap-2.5 shrink-0 group">
           <div className="p-1.5 rounded-lg bg-gradient-to-tr from-marigold to-neonRose text-black shadow-md shadow-marigold/20 group-hover:scale-110 transition-transform">
@@ -301,56 +299,52 @@ const Navbar = () => {
         {/* Desktop Nav - Displaying ALL Sections directly with Theme Colors */}
         <div className="hidden lg:flex items-center gap-1 xl:gap-1.5 py-1">
           <div className="flex items-center gap-1 xl:gap-1.5 overflow-x-auto no-scrollbar">
-          {allNavLinks.filter((l) => !l.isCta).map(link => {
-            const active = isActive(link.href);
-            const Icon = link.icon;
-            
-            if (link.isCta) {
+            {allNavLinks.filter((l) => !l.isCta).map(link => {
+              const active = isActive(link.href);
+              const Icon = link.icon;
+
+              if (link.isCta) {
+                return (
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    className={`ml-2 px-3.5 py-1.5 rounded-md text-[11px] xl:text-xs font-mono uppercase tracking-wider font-bold transition-all duration-200 shadow-md ${active
+                        ? 'bg-gradient-to-r from-marigold to-neonRose text-black shadow-marigold/30'
+                        : 'bg-gradient-to-r from-marigold to-neonRose text-black hover:opacity-90 hover:scale-105 active:scale-95'
+                      }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              }
+
               return (
                 <Link
                   key={link.name}
                   to={link.href}
-                  className={`ml-2 px-3.5 py-1.5 rounded-md text-[11px] xl:text-xs font-mono uppercase tracking-wider font-bold transition-all duration-200 shadow-md ${
-                    active
-                      ? 'bg-gradient-to-r from-marigold to-neonRose text-black shadow-marigold/30'
-                      : 'bg-gradient-to-r from-marigold to-neonRose text-black hover:opacity-90 hover:scale-105 active:scale-95'
-                  }`}
+                  className={`relative px-2 xl:px-2.5 py-1 text-[11px] xl:text-xs font-mono uppercase tracking-wider transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${active
+                      ? 'text-white font-bold'
+                      : 'text-iceSilver-dark hover:text-iceSilver'
+                    }`}
                 >
-                  {link.name}
+                  {Icon && <Icon className="w-3.5 h-3.5 text-neonRose" />}
+                  <span>{link.name}</span>
+                  {link.badge && (
+                    <span className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${link.badge === 'PRO'
+                        ? 'bg-marigold/15 text-marigold border border-marigold/40'
+                        : 'bg-neonRose/15 text-neonRose border border-neonRose/40'
+                      }`}>
+                      {link.badge}
+                    </span>
+                  )}
+                  {/* Active Underline Indicator with Marigold to Neon Rose gradient */}
+                  <span
+                    className={`absolute -bottom-1 left-2 right-2 h-[2px] transition-all duration-200 ${active ? 'bg-gradient-to-r from-marigold to-neonRose opacity-100 scale-x-100 shadow-[0_0_8px_rgba(245,158,11,0.6)]' : 'bg-transparent opacity-0 scale-x-0'
+                      }`}
+                  />
                 </Link>
               );
-            }
-
-            return (
-              <Link 
-                key={link.name} 
-                to={link.href} 
-                className={`relative px-2 xl:px-2.5 py-1 text-[11px] xl:text-xs font-mono uppercase tracking-wider transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
-                  active 
-                    ? 'text-white font-bold' 
-                    : 'text-iceSilver-dark hover:text-iceSilver'
-                }`}
-              >
-                {Icon && <Icon className="w-3.5 h-3.5 text-neonRose" />}
-                <span>{link.name}</span>
-                {link.badge && (
-                  <span className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${
-                    link.badge === 'PRO' 
-                      ? 'bg-marigold/15 text-marigold border border-marigold/40' 
-                      : 'bg-neonRose/15 text-neonRose border border-neonRose/40'
-                  }`}>
-                    {link.badge}
-                  </span>
-                )}
-                {/* Active Underline Indicator with Marigold to Neon Rose gradient */}
-                <span 
-                  className={`absolute -bottom-1 left-2 right-2 h-[2px] transition-all duration-200 ${
-                    active ? 'bg-gradient-to-r from-marigold to-neonRose opacity-100 scale-x-100 shadow-[0_0_8px_rgba(245,158,11,0.6)]' : 'bg-transparent opacity-0 scale-x-0'
-                  }`} 
-                />
-              </Link>
-            );
-          })}
+            })}
           </div>
 
           {/* Portfolio Switcher Dropdown (outside overflow-x-auto so menu isn't clipped) */}
@@ -362,11 +356,10 @@ const Navbar = () => {
               aria-haspopup="menu"
               aria-label="Switch portfolio"
               title="Switch portfolio"
-              className={`px-2.5 py-1 rounded-md text-[11px] xl:text-xs font-mono flex items-center gap-1 border transition-colors ${
-                location.pathname.startsWith('/digital-artist') || location.pathname.startsWith('/role')
+              className={`px-2.5 py-1 rounded-md text-[11px] xl:text-xs font-mono flex items-center gap-1 border transition-colors ${location.pathname.startsWith('/digital-artist') || location.pathname.startsWith('/role')
                   ? 'border-marigold/60 bg-marigold/10 text-marigold font-bold'
                   : 'border-[#242834] bg-[#101016] text-iceSilver hover:text-white hover:border-marigold/50'
-              }`}
+                }`}
             >
               <span aria-hidden="true">💻</span>
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${rolesOpen ? 'rotate-180' : ''}`} />
@@ -392,11 +385,10 @@ const Navbar = () => {
                       to={item.href}
                       role="menuitem"
                       onClick={() => setRolesOpen(false)}
-                      className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
-                        current
+                      className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${current
                           ? 'bg-marigold/10 border border-marigold/40 text-white'
                           : 'hover:bg-[#181822] text-iceSilver'
-                      }`}
+                        }`}
                     >
                       <span className="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">{item.emoji}</span>
                       <div className="min-w-0">
@@ -414,11 +406,10 @@ const Navbar = () => {
 
           <Link
             to="/contact"
-            className={`ml-1.5 px-3.5 py-1.5 rounded-md text-[11px] xl:text-xs font-mono uppercase tracking-wider font-bold transition-all duration-200 shadow-md ${
-              isActive('/contact')
+            className={`ml-1.5 px-3.5 py-1.5 rounded-md text-[11px] xl:text-xs font-mono uppercase tracking-wider font-bold transition-all duration-200 shadow-md ${isActive('/contact')
                 ? 'bg-gradient-to-r from-marigold to-neonRose text-black shadow-marigold/30'
                 : 'bg-gradient-to-r from-marigold to-neonRose text-black hover:opacity-90 hover:scale-105 active:scale-95'
-            }`}
+              }`}
           >
             CONTACT
           </Link>
@@ -432,7 +423,7 @@ const Navbar = () => {
           >
             CONTACT
           </Link>
-          <button 
+          <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="text-iceSilver hover:text-white p-1"
             aria-label="Toggle navigation menu"
@@ -470,20 +461,19 @@ const Navbar = () => {
             <span>Portfolio Sections</span>
             <span className="text-marigold font-bold">11 SECTIONS</span>
           </div>
-          
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
             {allNavLinks.map((link, idx) => {
               const active = isActive(link.href);
               const Icon = link.icon;
               return (
-                <Link 
-                  key={link.name} 
-                  to={link.href} 
-                  className={`p-2.5 rounded-lg border text-xs font-mono tracking-wider uppercase flex items-center justify-between transition-all ${
-                    active 
-                      ? 'border-marigold bg-marigold/10 text-marigold font-bold shadow-sm' 
+                <Link
+                  key={link.name}
+                  to={link.href}
+                  className={`p-2.5 rounded-lg border text-xs font-mono tracking-wider uppercase flex items-center justify-between transition-all ${active
+                      ? 'border-marigold bg-marigold/10 text-marigold font-bold shadow-sm'
                       : 'border-[#242834] bg-[#101016] text-iceSilver hover:text-white hover:border-iceSilver-dark'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="text-[10px] text-iceSilver-dark font-mono">
@@ -493,11 +483,10 @@ const Navbar = () => {
                     <span>{link.name}</span>
                   </div>
                   {link.badge && (
-                    <span className={`text-[9px] px-1.5 py-0.5 rounded border font-mono ${
-                      link.badge === 'PRO'
+                    <span className={`text-[9px] px-1.5 py-0.5 rounded border font-mono ${link.badge === 'PRO'
                         ? 'bg-marigold/15 text-marigold border-marigold/40'
                         : 'bg-neonRose/15 text-neonRose border-neonRose/40'
-                    }`}>
+                      }`}>
                       {link.badge}
                     </span>
                   )}

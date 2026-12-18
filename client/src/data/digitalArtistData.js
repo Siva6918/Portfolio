@@ -385,7 +385,6 @@ export const PORTFOLIO_PROJECTS = [
       },
       {
         src: '/digital-artist/proj-c-pose-front.webp',
-        srcSm: '/digital-artist/proj-c-pose-front-sm.webp',
         width: 483,
         height: 756,
         caption: 'Front View — Woven Cloak, Carved Timber Limbs & Lantern Focal Point',
@@ -394,7 +393,6 @@ export const PORTFOLIO_PROJECTS = [
       },
       {
         src: '/digital-artist/proj-c-pose-threequarter.webp',
-        srcSm: '/digital-artist/proj-c-pose-threequarter-sm.webp',
         width: 483,
         height: 756,
         caption: 'Three-Quarter Hero View — Warm Rim Light & Clay Head Sculpt',
@@ -403,8 +401,7 @@ export const PORTFOLIO_PROJECTS = [
       },
       {
         src: '/digital-artist/proj-c-pose-side.webp',
-        srcSm: '/digital-artist/proj-c-pose-side-sm.webp',
-        width: 483,
+        width: 484,
         height: 756,
         caption: 'Side Profile View — Backpack Silhouette & Weight Balance',
         alt: 'Side profile turnaround view of stylized clockwork courier character',

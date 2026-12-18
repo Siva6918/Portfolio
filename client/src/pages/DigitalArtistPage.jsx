@@ -31,6 +31,7 @@ import {
 } from '../data/digitalArtistData';
 import BeforeAfterSlider from '../components/digital-artist/BeforeAfterSlider';
 import CaseStudyModal from '../components/digital-artist/CaseStudyModal';
+import BlenderViewport3D from '../components/digital-artist/BlenderViewport3D';
 
 const MATERIAL_SWATCHES = [
   { name: 'Terracotta Clay', hex: '#c2593f' },
@@ -291,6 +292,23 @@ const DigitalArtistPage = () => {
           </div>
           <p className="text-sm sm:text-base text-[#3F3932] leading-relaxed">{ARTIST_PROFILE.summary}</p>
         </div>
+      </section>
+
+      {/* 1B. INTERACTIVE 3D / BLENDER VIEWPORT */}
+      <section id="viewport3d" className="scroll-mt-20 max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
+        <div className="mb-8">
+          <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
+            Interactive 3D & Blender LookDev
+          </span>
+          <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#1E1B18] mt-1">
+            Real-Time 3D Mesh, Wireframe & NPR Shader Viewport
+          </h2>
+          <p className="text-sm text-[#5C544B] mt-1.5 max-w-2xl">
+            Inspect clean quad topology, clay matcaps, NPR cel-shading, and LookDev lighting directly in the browser—orbit 360° or switch props and shader modes.
+          </p>
+        </div>
+
+        <BlenderViewport3D />
       </section>
 
       {/* 2. WORK GALLERY — CURATED ARTBOOK PLATES */}
