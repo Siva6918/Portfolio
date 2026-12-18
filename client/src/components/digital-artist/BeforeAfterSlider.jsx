@@ -58,7 +58,7 @@ const BeforeAfterSlider = ({ pair }) => {
     : undefined;
 
   return (
-    <article className="bg-[#101016] border border-[#242834] rounded-xl overflow-hidden flex flex-col">
+    <article className="bg-[#EFE8DA] border border-[#D8CEBE] rounded-2xl overflow-hidden flex flex-col shadow-sm">
       <div
         ref={containerRef}
         onPointerDown={handlePointerDown}
@@ -72,7 +72,7 @@ const BeforeAfterSlider = ({ pair }) => {
         aria-valuemin={2}
         aria-valuemax={98}
         aria-valuenow={position}
-        className="relative w-full aspect-[4/3] select-none cursor-ew-resize overflow-hidden bg-[#08080a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+        className="relative w-full aspect-[4/3] select-none cursor-ew-resize overflow-hidden bg-[#1E1B18] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2593F]"
       >
         {/* After image (full background) */}
         <img
@@ -106,35 +106,35 @@ const BeforeAfterSlider = ({ pair }) => {
         </div>
 
         {/* Labels */}
-        <span className="absolute top-3 left-3 px-2 py-0.5 rounded bg-[#08080a]/85 border border-[#242834] text-[10px] font-mono uppercase tracking-wider text-iceSilver pointer-events-none">
+        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#F6F1E7]/90 border border-[#D8CEBE] text-[10px] font-semibold uppercase tracking-wider text-[#1E1B18] pointer-events-none">
           {pair.beforeLabel}
         </span>
-        <span className="absolute top-3 right-3 px-2 py-0.5 rounded bg-[#08080a]/85 border border-[#f59e0b]/40 text-[10px] font-mono uppercase tracking-wider text-[#f59e0b] pointer-events-none">
+        <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#C2593F] text-[10px] font-semibold uppercase tracking-wider text-[#F6F1E7] pointer-events-none">
           {pair.afterLabel}
         </span>
-        <span className="absolute bottom-3 left-3 px-2 py-0.5 rounded bg-[#08080a]/80 border border-[#242834] text-[9px] font-mono text-iceSilver-dark pointer-events-none">
+        <span className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-[#F6F1E7]/85 border border-[#D8CEBE] text-[9px] text-[#5C544B] pointer-events-none">
           Personal study / concept work
         </span>
 
         {/* Divider line & handle */}
         <div
-          className="absolute top-0 bottom-0 w-0.5 bg-[#f59e0b] shadow-[0_0_12px_rgba(245,158,11,0.7)] pointer-events-none"
+          className="absolute top-0 bottom-0 w-0.5 bg-[#C2593F] shadow-[0_0_10px_rgba(194,89,63,0.65)] pointer-events-none"
           style={{ left: `${position}%` }}
         >
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-[#08080a] border-2 border-[#f59e0b] text-[#f59e0b] flex items-center justify-center shadow-lg">
+          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-[#F6F1E7] border-2 border-[#C2593F] text-[#C2593F] flex items-center justify-center shadow-lg">
             <MoveHorizontal className="w-4 h-4" />
           </div>
         </div>
       </div>
 
-      <div className="p-4 border-t border-[#242834] flex-1 flex flex-col justify-between gap-2">
+      <div className="p-4 border-t border-[#D8CEBE] flex-1 flex flex-col justify-between gap-2">
         <div>
-          <h3 className="font-grotesk font-semibold text-base text-iceSilver">{pair.title}</h3>
-          <p className="text-xs text-iceSilver-dark mt-1 leading-relaxed">{pair.subtitle}</p>
+          <h3 className="font-semibold text-base text-[#1E1B18]">{pair.title}</h3>
+          <p className="text-xs text-[#5C544B] mt-1 leading-relaxed">{pair.subtitle}</p>
         </div>
-        <div className="flex items-center justify-between pt-2 text-[10px] font-mono text-iceSilver-dark">
+        <div className="flex items-center justify-between pt-2 text-[11px] text-[#6B6257]">
           <span>Drag or use Left/Right arrows</span>
-          <span className="text-[#f59e0b]">{position}%</span>
+          <span className="text-[#C2593F] font-semibold">{position}%</span>
         </div>
       </div>
     </article>

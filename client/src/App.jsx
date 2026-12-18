@@ -69,8 +69,10 @@ const DynamicBackground = () => {
         aria-hidden="true"
         className="fixed inset-0 pointer-events-none z-0"
         style={{
-          background:
-            'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 158, 11, 0.08), transparent 65%), radial-gradient(ellipse 60% 40% at 90% 80%, rgba(224, 122, 95, 0.06), transparent 60%), #0c0b0e',
+          backgroundColor: '#F6F1E7',
+          backgroundImage:
+            'radial-gradient(ellipse 70% 45% at 15% 10%, rgba(194, 89, 63, 0.08), transparent 60%), radial-gradient(ellipse 65% 50% at 88% 85%, rgba(61, 107, 88, 0.08), transparent 60%), radial-gradient(rgba(30, 27, 24, 0.04) 1px, transparent 0)',
+          backgroundSize: '100% 100%, 100% 100%, 24px 24px',
         }}
       />
     );
@@ -94,10 +96,16 @@ function AppInner() {
   }, [location.pathname, isArtist]);
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#08080a] text-iceSilver font-sans transition-colors duration-300">
+    <div
+      className={`relative min-h-screen flex flex-col transition-colors duration-300 ${
+        isArtist
+          ? 'bg-[#F6F1E7] text-[#1E1B18]'
+          : 'bg-[#08080a] text-iceSilver font-sans'
+      }`}
+    >
       
-      {/* Scroll progress bar */}
-      <ScrollProgressBar />
+      {/* Scroll progress bar (developer theme only) */}
+      {!isArtist && <ScrollProgressBar />}
 
       {/* Loaders: premium preloader for home, specific for admin, slim page loader for others */}
       {showLoader && isHome && <Preloader onDone={() => setShowLoader(false)} />}

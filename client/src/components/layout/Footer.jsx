@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Github, Linkedin, Mail, ArrowUp, Flame } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Github, Linkedin, Mail, ArrowUp, Flame, Palette } from 'lucide-react';
 import { useAnalytics } from '../../context/AnalyticsContext';
 import { getProfile } from '../../services/api';
 
 const Footer = () => {
   const { trackInteraction } = useAnalytics();
   const [profile, setProfile] = useState(null);
+  const location = useLocation();
+  const isArtist =
+    location.pathname.startsWith('/digital-artist') ||
+    location.pathname.startsWith('/role/digital-artist');
 
   useEffect(() => {
     getProfile().then(res => {
@@ -31,6 +35,77 @@ const Footer = () => {
     { name: 'Digital Artist', path: '/digital-artist' },
     { name: 'Contact', path: '/contact' }
   ];
+
+  if (isArtist) {
+    return (
+      <footer className="w-full border-t border-[#D8CEBE] py-14 mt-16 bg-[#EFE8DA] text-[#1E1B18]">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="flex flex-col items-center md:items-start text-center md:text-left">
+            <div className="flex items-center gap-2 mb-1.5">
+              <Palette className="w-5 h-5 text-[#C2593F]" />
+              <h3
+                style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+                className="font-semibold text-2xl text-[#1E1B18]"
+              >
+                Venkatasiva Reddy Vasantha
+              </h3>
+            </div>
+            <p className="text-xs text-[#5C544B] mb-4">
+              Digital Imaging Specialist · 2D & 3D Stylized Artist · Nandyal, India (Remote)
+            </p>
+            <div className="flex flex-wrap justify-center md:justify-start gap-4 text-xs text-[#5C544B] font-medium">
+              <a href="#gallery" className="hover:text-[#C2593F] transition-colors">Plates</a>
+              <a href="#retouching" className="hover:text-[#C2593F] transition-colors">Retouch Wipe</a>
+              <a href="#variants" className="hover:text-[#C2593F] transition-colors">Colorways</a>
+              <a href="#contact" className="hover:text-[#C2593F] transition-colors">Contact</a>
+              <Link to="/" className="text-[#C2593F] hover:underline">
+                Switch to Software Engineer Portfolio →
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center md:items-end gap-4">
+            <div className="flex items-center gap-5 text-[#5C544B]">
+              <a
+                href="https://github.com/Siva6918"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#C2593F] transition-colors"
+                aria-label="GitHub"
+              >
+                <Github className="w-5 h-5" />
+              </a>
+              <a
+                href="https://linkedin.com/in/venkatasiva-reddy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#C2593F] transition-colors"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-5 h-5" />
+              </a>
+              <a
+                href="mailto:vasanthavenkatasiva@gmail.com"
+                className="hover:text-[#C2593F] transition-colors"
+                aria-label="Email"
+              >
+                <Mail className="w-5 h-5" />
+              </a>
+              <button
+                onClick={scrollToTop}
+                className="flex items-center gap-1.5 hover:border-[#C2593F] transition-colors ml-2 text-xs border border-[#D8CEBE] px-3 py-1.5 bg-[#F6F1E7] text-[#1E1B18] rounded-full font-medium"
+              >
+                <ArrowUp className="w-3.5 h-3.5 text-[#C2593F]" /> Top
+              </button>
+            </div>
+            <p className="text-[11px] text-[#6B6257]">
+              © {new Date().getFullYear()} Venkatasiva Reddy Vasantha · Visual Atelier
+            </p>
+          </div>
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <footer className="w-full border-t border-[#242834] py-16 mt-20 bg-[#08080a]">

@@ -65,11 +65,180 @@ const Navbar = () => {
     return location.pathname.startsWith(path);
   };
 
+  const isArtist =
+    location.pathname.startsWith('/digital-artist') ||
+    location.pathname.startsWith('/role/digital-artist');
+
   const { scrollDirection, isScrolled } = useScrollDirection();
   
   // Navbar background
   const navTransform = scrollDirection === 'down' && isScrolled ? '-translate-y-full' : 'translate-y-0';
-  const navBackground = isScrolled ? 'bg-[#08080a]/95 shadow-[0_4px_30px_rgba(0,0,0,0.8)] backdrop-blur-xl border-[#242834]' : 'bg-[#08080a]/75 backdrop-blur-md border-[#242834]/60';
+  const navBackground = isArtist
+    ? isScrolled
+      ? 'bg-[#F6F1E7]/95 shadow-[0_4px_24px_rgba(30,27,24,0.08)] backdrop-blur-xl border-[#D8CEBE]'
+      : 'bg-[#F6F1E7]/88 backdrop-blur-md border-[#D8CEBE]'
+    : isScrolled
+      ? 'bg-[#08080a]/95 shadow-[0_4px_30px_rgba(0,0,0,0.8)] backdrop-blur-xl border-[#242834]'
+      : 'bg-[#08080a]/75 backdrop-blur-md border-[#242834]/60';
+
+  if (isArtist) {
+    const artistSections = [
+      { name: 'Plates', href: '#gallery' },
+      { name: 'Retouch Wipe', href: '#retouching' },
+      { name: 'Colorways', href: '#variants' },
+      { name: 'Tool Rack', href: '#skills' },
+      { name: 'Credits', href: '#experience' },
+      { name: 'Training', href: '#credentials' },
+    ];
+
+    return (
+      <nav
+        className={`fixed top-0 w-full z-50 border-b transition-all duration-300 ease-editorial flex items-center ${
+          isScrolled ? 'h-14' : 'h-16'
+        } ${navTransform} ${navBackground}`}
+      >
+        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-4">
+          <a
+            href="#hero"
+            className="flex items-center gap-2.5 text-[#1E1B18] hover:text-[#C2593F] transition-colors shrink-0"
+          >
+            <div className="p-1.5 rounded-full bg-[#C2593F] text-[#F6F1E7] shadow-sm">
+              <Palette className="w-4 h-4" />
+            </div>
+            <span
+              style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+              className="text-xl sm:text-2xl font-semibold tracking-tight"
+            >
+              Siva Reddy <span className="italic text-[#C2593F] font-normal">Atelier</span>
+            </span>
+          </a>
+
+          <div className="hidden lg:flex items-center gap-2">
+            {artistSections.map((sec) => (
+              <a
+                key={sec.href}
+                href={sec.href}
+                className="px-3 py-1.5 rounded-full text-xs font-medium text-[#5C544B] hover:text-[#1E1B18] hover:bg-[#EFE8DA] transition-colors"
+              >
+                {sec.name}
+              </a>
+            ))}
+
+            {/* Roles Dropdown Switcher (Atelier Light Theme) */}
+            <div className="relative ml-2" ref={rolesRef}>
+              <button
+                type="button"
+                onClick={() => setRolesOpen((prev) => !prev)}
+                aria-expanded={rolesOpen}
+                aria-haspopup="menu"
+                className="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 border border-[#C2593F]/50 bg-[#EFE8DA] text-[#C2593F] hover:bg-[#E7DEC9] transition-colors"
+              >
+                <span>Roles</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${rolesOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {rolesOpen && (
+                <div
+                  role="menu"
+                  aria-label="Role-specific portfolios"
+                  className="absolute right-0 mt-2 w-72 rounded-2xl bg-[#F6F1E7] border border-[#D8CEBE] shadow-xl p-2 z-50"
+                >
+                  <div className="px-3 py-1.5 text-[10px] uppercase tracking-widest text-[#6B6257] border-b border-[#D8CEBE] mb-1 font-semibold">
+                    Switch Role Portfolio
+                  </div>
+                  {ROLE_PORTFOLIOS.map((role) => {
+                    const RoleIcon = role.icon;
+                    const current = role.href !== '/';
+                    return (
+                      <Link
+                        key={role.href}
+                        to={role.href}
+                        role="menuitem"
+                        onClick={() => setRolesOpen(false)}
+                        className={`flex items-start gap-2.5 p-2.5 rounded-xl transition-colors ${
+                          current
+                            ? 'bg-[#EFE8DA] border border-[#C2593F]/40 text-[#1E1B18]'
+                            : 'hover:bg-[#EFE8DA]/70 text-[#1E1B18]'
+                        }`}
+                      >
+                        <RoleIcon className="w-4 h-4 text-[#C2593F] mt-0.5 shrink-0" />
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold leading-tight">{role.title}</div>
+                          <div className="text-[11px] text-[#6B6257] mt-0.5 truncate">{role.subtitle}</div>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            <a
+              href="#contact"
+              className="ml-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#C2593F] text-[#F6F1E7] hover:bg-[#a94931] transition-colors"
+            >
+              Commission
+            </a>
+          </div>
+
+          {/* Mobile Toggle */}
+          <div className="flex lg:hidden items-center gap-2">
+            <a
+              href="#contact"
+              className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C2593F] text-[#F6F1E7]"
+            >
+              Contact
+            </a>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="text-[#1E1B18] p-1"
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="absolute top-full left-0 w-full bg-[#F6F1E7] border-b border-[#D8CEBE] lg:hidden flex flex-col px-6 py-5 space-y-4 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto">
+            <div className="text-[11px] uppercase tracking-widest text-[#6B6257] border-b border-[#D8CEBE] pb-2 font-semibold">
+              Switch Role Portfolio
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {ROLE_PORTFOLIOS.map((role) => {
+                const RoleIcon = role.icon;
+                return (
+                  <Link
+                    key={role.href}
+                    to={role.href}
+                    className="p-2.5 rounded-xl border border-[#D8CEBE] bg-[#EFE8DA] text-[#1E1B18] flex items-center gap-2.5"
+                  >
+                    <RoleIcon className="w-4 h-4 text-[#C2593F] shrink-0" />
+                    <div>
+                      <div className="text-xs font-semibold">{role.title}</div>
+                      <div className="text-[10px] text-[#6B6257]">{role.subtitle}</div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              {artistSections.map((sec) => (
+                <a
+                  key={sec.href}
+                  href={sec.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2.5 rounded-xl border border-[#D8CEBE] bg-[#EFE8DA]/60 text-xs font-medium text-[#1E1B18]"
+                >
+                  {sec.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </nav>
+    );
+  }
 
   return (
     <nav className={`fixed top-0 w-full z-50 border-b transition-all duration-300 ease-editorial flex items-center ${isScrolled ? 'h-14' : 'h-16 lg:h-18'} ${navTransform} ${navBackground}`}>

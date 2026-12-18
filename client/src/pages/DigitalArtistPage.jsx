@@ -9,12 +9,10 @@ import {
   Eye,
   Github,
   GraduationCap,
-  Layers,
   Linkedin,
   Lock,
   Mail,
   MapPin,
-  Palette,
   Phone,
   Sparkles,
 } from 'lucide-react';
@@ -32,17 +30,6 @@ import {
 } from '../data/digitalArtistData';
 import BeforeAfterSlider from '../components/digital-artist/BeforeAfterSlider';
 import CaseStudyModal from '../components/digital-artist/CaseStudyModal';
-
-const SECTION_NAV = [
-  { id: 'gallery', label: 'Plates & Studies' },
-  { id: 'retouching', label: 'Retouch Wipe' },
-  { id: 'variants', label: 'Colorways' },
-  { id: 'skills', label: 'Tool Rack' },
-  { id: 'experience', label: 'Studio Credits' },
-  { id: 'workflow', label: 'Pipeline' },
-  { id: 'credentials', label: 'Training' },
-  { id: 'contact', label: 'Commission' },
-];
 
 const MATERIAL_SWATCHES = [
   { name: 'Terracotta Clay', hex: '#c2593f' },
@@ -145,71 +132,47 @@ const DigitalArtistPage = () => {
 
   return (
     <div
-      className="min-h-screen pt-16 sm:pt-18 text-[#f3efe6]"
-      style={{ fontFamily: "'Inter', 'Space Grotesk', sans-serif" }}
+      className="min-h-screen pt-20 sm:pt-24 text-[#1E1B18]"
+      style={{ fontFamily: "'Inter', sans-serif" }}
     >
-      {/* Sticky Atelier Section Nav */}
-      <nav
-        aria-label="Digital Artist studio sections"
-        className="sticky top-14 sm:top-16 z-30 bg-[#0c0b0e]/92 backdrop-blur-md border-b border-[#2a2630]"
-      >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-4 h-12 overflow-x-auto no-scrollbar">
-          <span className="text-xs tracking-wide text-[#f59e0b] font-semibold shrink-0 flex items-center gap-2">
-            <Palette className="w-4 h-4" />
-            <span style={displaySerif} className="text-base italic tracking-normal">
-              Visual Atelier
-            </span>
-          </span>
-          <div className="flex items-center gap-1 sm:gap-2">
-            {SECTION_NAV.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="px-2.5 py-1 rounded-full text-xs text-[#b8b0c4] hover:text-[#f3efe6] hover:bg-[#18151d] transition-colors whitespace-nowrap"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </nav>
-
-      {/* 1. HERO — 3D VIEWPORT & ARTBOARD */}
-      <section id="hero" className="max-w-[1400px] mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      {/* 1. HERO — ARCHIVAL STUDIO & 3D VIEWPORT */}
+      <section id="hero" className="max-w-[1400px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141218] border border-[#2a2630] text-xs text-[#b8b0c4]">
-              <MapPin className="w-3.5 h-3.5 text-[#f59e0b]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFE8DA] border border-[#D8CEBE] text-xs text-[#5C544B]">
+              <MapPin className="w-3.5 h-3.5 text-[#C2593F]" />
               <span>{ARTIST_PROFILE.location}</span>
             </div>
 
             <div>
               <h1
                 style={displaySerif}
-                className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#f3efe6] leading-[1.05]"
+                className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#1E1B18] leading-[1.04]"
               >
                 {ARTIST_PROFILE.name}
               </h1>
-              <p className="mt-3 text-base sm:text-lg font-medium text-[#f59e0b] tracking-wide">
+              <p className="mt-3 text-base sm:text-lg font-semibold text-[#C2593F] tracking-wide">
                 {ARTIST_PROFILE.headline}
               </p>
             </div>
 
-            <p className="text-sm sm:text-base text-[#c4bdd0] leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-[#4A4239] leading-relaxed max-w-2xl">
               {ARTIST_PROFILE.valueStatement}
             </p>
 
             {/* Tactile Material Swatch Strip */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <span className="text-[11px] uppercase tracking-widest text-[#9a92a6]">Surface Palette</span>
+              <span className="text-[11px] uppercase tracking-widest text-[#6B6257] font-semibold">
+                Surface Palette
+              </span>
               <div className="flex flex-wrap gap-2">
                 {MATERIAL_SWATCHES.map((sw) => (
                   <span
                     key={sw.name}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#141218] border border-[#2a2630] text-[11px] text-[#d8d1e0]"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFE8DA] border border-[#D8CEBE] text-[11px] text-[#3F3932]"
                   >
                     <span
-                      className="w-2.5 h-2.5 rounded-full border border-white/25"
+                      className="w-2.5 h-2.5 rounded-full border border-black/15"
                       style={{ backgroundColor: sw.hex }}
                       aria-hidden="true"
                     />
@@ -224,7 +187,7 @@ const DigitalArtistPage = () => {
               {ARTIST_PROFILE.coreTools.map((tool) => (
                 <span
                   key={tool}
-                  className="px-3 py-1 rounded-md bg-[#18151d] border border-[#2a2630] text-xs font-medium text-[#f3efe6]"
+                  className="px-3 py-1 rounded-md bg-[#EFE8DA] border border-[#D8CEBE] text-xs font-medium text-[#1E1B18]"
                 >
                   {tool}
                 </span>
@@ -234,44 +197,37 @@ const DigitalArtistPage = () => {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#gallery"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#f59e0b] text-black text-xs font-bold uppercase tracking-wider hover:bg-[#fbbf24] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#C2593F] text-[#F6F1E7] text-xs font-semibold uppercase tracking-wider hover:bg-[#a94931] transition-colors shadow-sm"
               >
                 <span>View work</span>
                 <ArrowDown className="w-4 h-4" />
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#141218] border border-[#2a2630] text-[#f3efe6] text-xs font-medium uppercase tracking-wider hover:border-[#f59e0b] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#EFE8DA] border border-[#D8CEBE] text-[#1E1B18] text-xs font-semibold uppercase tracking-wider hover:border-[#C2593F] transition-colors"
               >
-                <Mail className="w-4 h-4 text-[#f59e0b]" />
+                <Mail className="w-4 h-4 text-[#C2593F]" />
                 <span>Contact</span>
               </a>
             </div>
           </div>
 
-          {/* 3D Viewport / Artboard Frame */}
+          {/* Matted Gallery Viewport Frame */}
           <div className="lg:col-span-6">
-            <figure className="relative rounded-2xl overflow-hidden border border-[#2a2630] bg-[#141218] shadow-2xl">
-              {/* Viewport Status Bar */}
-              <div className="flex items-center justify-between px-4 py-2 bg-[#18151d] border-b border-[#2a2630] text-[11px] text-[#b8b0c4]">
+            <figure className="relative rounded-2xl overflow-hidden border border-[#D8CEBE] bg-[#EFE8DA] p-3 shadow-lg">
+              <div className="flex items-center justify-between px-3 py-2 mb-2 rounded-lg bg-[#F6F1E7] border border-[#D8CEBE] text-[11px] text-[#5C544B]">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#f59e0b]" />
-                  <span className="font-medium text-[#f3efe6]">Viewport · CAM_01 (Perspective)</span>
+                  <span className="w-2 h-2 rounded-full bg-[#3D6B58]" />
+                  <span className="font-semibold text-[#1E1B18]">Viewport · CAM_01 (Perspective)</span>
                 </div>
-                <div className="flex items-center gap-3 text-[10px] text-[#9a92a6]">
+                <div className="flex items-center gap-3 text-[10px] text-[#6B6257]">
                   <span>NPR + Redshift</span>
                   <span>sRGB</span>
-                  <span className="text-[#f59e0b] font-semibold">100%</span>
+                  <span className="text-[#C2593F] font-semibold">100%</span>
                 </div>
               </div>
 
-              <div className="relative">
-                {/* Subtle artboard registration corners */}
-                <span aria-hidden="true" className="absolute top-3 left-3 w-3 h-3 border-t border-l border-[#f59e0b]/50 pointer-events-none" />
-                <span aria-hidden="true" className="absolute top-3 right-3 w-3 h-3 border-t border-r border-[#f59e0b]/50 pointer-events-none" />
-                <span aria-hidden="true" className="absolute bottom-3 left-3 w-3 h-3 border-b border-l border-[#f59e0b]/50 pointer-events-none" />
-                <span aria-hidden="true" className="absolute bottom-3 right-3 w-3 h-3 border-b border-r border-[#f59e0b]/50 pointer-events-none" />
-
+              <div className="relative rounded-xl overflow-hidden bg-[#1E1B18]">
                 <img
                   src={HERO_MEDIA.main.src}
                   srcSet={`${HERO_MEDIA.main.srcSm} 640w, ${HERO_MEDIA.main.src} ${HERO_MEDIA.main.width}w`}
@@ -285,9 +241,9 @@ const DigitalArtistPage = () => {
                 />
               </div>
 
-              <figcaption className="flex items-center justify-between px-4 py-2.5 bg-[#18151d] border-t border-[#2a2630] text-xs text-[#b8b0c4]">
-                <span>Handcrafted LookDev & NPR Shader Showcase</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#0c0b0e] border border-[#2a2630] text-[11px] text-[#f59e0b]">
+              <figcaption className="flex items-center justify-between pt-3 px-1 text-xs text-[#5C544B]">
+                <span className="font-medium">Handcrafted LookDev & NPR Shader Showcase</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#F6F1E7] border border-[#D8CEBE] text-[11px] text-[#C2593F] font-medium">
                   {HERO_MEDIA.main.studyLabel}
                 </span>
               </figcaption>
@@ -296,25 +252,25 @@ const DigitalArtistPage = () => {
         </div>
 
         {/* Artist Statement */}
-        <div className="mt-10 p-6 rounded-2xl bg-[#141218]/90 border border-[#2a2630]">
-          <div className="text-[11px] uppercase tracking-widest text-[#f59e0b] font-semibold mb-2">
+        <div className="mt-10 p-6 rounded-2xl bg-[#EFE8DA] border border-[#D8CEBE]">
+          <div className="text-[11px] uppercase tracking-widest text-[#C2593F] font-semibold mb-2">
             Artist Statement
           </div>
-          <p className="text-sm sm:text-base text-[#d8d1e0] leading-relaxed">{ARTIST_PROFILE.summary}</p>
+          <p className="text-sm sm:text-base text-[#3F3932] leading-relaxed">{ARTIST_PROFILE.summary}</p>
         </div>
       </section>
 
       {/* 2. WORK GALLERY — CURATED ARTBOOK PLATES */}
-      <section id="gallery" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#2a2630]">
+      <section id="gallery" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <span className="text-xs uppercase tracking-widest text-[#f59e0b] font-semibold">
+            <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
               Curated Folio
             </span>
-            <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#f3efe6] mt-1">
+            <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#1E1B18] mt-1">
               LookDev, Compositing & Stylized Packs
             </h2>
-            <p className="text-sm text-[#b8b0c4] mt-1.5 max-w-2xl">
+            <p className="text-sm text-[#5C544B] mt-1.5 max-w-2xl">
               Select any plate to inspect the full-resolution lightbox, 5-stage render progression, PSD layer stack, and shader parameters.
             </p>
           </div>
@@ -330,10 +286,10 @@ const DigitalArtistPage = () => {
                 key={tab.key}
                 type="button"
                 onClick={() => setActiveFilter(tab.key)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border ${
+                className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors border ${
                   activeFilter === tab.key
-                    ? 'bg-[#f59e0b] text-black border-[#f59e0b] font-bold'
-                    : 'bg-[#141218] text-[#b8b0c4] border-[#2a2630] hover:text-[#f3efe6]'
+                    ? 'bg-[#C2593F] text-[#F6F1E7] border-[#C2593F] font-semibold'
+                    : 'bg-[#EFE8DA] text-[#5C544B] border-[#D8CEBE] hover:text-[#1E1B18]'
                 }`}
               >
                 {tab.label}
@@ -346,16 +302,16 @@ const DigitalArtistPage = () => {
           {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className="rounded-2xl bg-[#141218] border border-[#2a2630] p-5 sm:p-7 space-y-6"
+              className="rounded-2xl bg-[#EFE8DA] border border-[#D8CEBE] p-5 sm:p-7 space-y-6 shadow-sm"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 {/* Matted Cover Plate */}
                 <button
                   type="button"
                   onClick={() => setSelectedStudy({ project, index: 0 })}
-                  className="lg:col-span-5 group relative rounded-xl overflow-hidden border border-[#2a2630] bg-[#0c0b0e] p-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+                  className="lg:col-span-5 group relative rounded-xl overflow-hidden border border-[#D8CEBE] bg-[#F6F1E7] p-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2593F]"
                 >
-                  <div className="relative rounded-lg overflow-hidden">
+                  <div className="relative rounded-lg overflow-hidden bg-[#1E1B18]">
                     <img
                       src={project.cover.src}
                       srcSet={`${project.cover.srcSm} 640w, ${project.cover.src} ${project.cover.width}w`}
@@ -366,10 +322,10 @@ const DigitalArtistPage = () => {
                       loading="lazy"
                       className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#0c0b0e]/85 border border-[#2a2630] text-[10px] text-[#d8d1e0]">
+                    <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#F6F1E7]/90 border border-[#D8CEBE] text-[10px] text-[#1E1B18] font-medium">
                       {project.cover.studyLabel}
                     </span>
-                    <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0c0b0e]/90 border border-[#f59e0b]/50 text-xs text-[#f59e0b]">
+                    <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C2593F] text-xs text-[#F6F1E7] font-semibold shadow">
                       <Eye className="w-3.5 h-3.5" />
                       <span>Open Folio</span>
                     </span>
@@ -379,29 +335,29 @@ const DigitalArtistPage = () => {
                 {/* Folio Notes & Render Pass Progression */}
                 <div className="lg:col-span-7 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="px-3 py-0.5 rounded-full bg-[#18151d] border border-[#f59e0b]/40 text-xs text-[#f59e0b] font-medium">
+                    <span className="px-3 py-0.5 rounded-full bg-[#F6F1E7] border border-[#C2593F]/40 text-xs text-[#C2593F] font-semibold">
                       Folio {project.code} · {project.category}
                     </span>
                     <button
                       type="button"
                       onClick={() => setSelectedStudy({ project, index: 0 })}
-                      className="text-xs text-[#f59e0b] hover:underline inline-flex items-center gap-1 font-medium"
+                      className="text-xs text-[#C2593F] hover:underline inline-flex items-center gap-1 font-semibold"
                     >
                       <span>Inspect Layers & Lightbox ({project.gallery.length} plates)</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
-                  <h3 style={displaySerif} className="text-2xl sm:text-3xl font-semibold text-[#f3efe6]">
+                  <h3 style={displaySerif} className="text-2xl sm:text-3xl font-semibold text-[#1E1B18]">
                     {project.title}
                   </h3>
-                  <p className="text-sm text-[#c4bdd0] leading-relaxed">{project.brief}</p>
+                  <p className="text-sm text-[#4A4239] leading-relaxed">{project.brief}</p>
 
                   <div className="flex flex-wrap gap-1.5">
                     {project.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="px-2.5 py-1 rounded-md bg-[#18151d] border border-[#2a2630] text-xs text-[#d8d1e0]"
+                        className="px-2.5 py-1 rounded-md bg-[#F6F1E7] border border-[#D8CEBE] text-xs text-[#3F3932]"
                       >
                         {tool}
                       </span>
@@ -410,14 +366,14 @@ const DigitalArtistPage = () => {
 
                   {/* Render Pass Breakdown */}
                   <div className="pt-2">
-                    <div className="text-[11px] uppercase tracking-widest text-[#9a92a6] mb-2">
+                    <div className="text-[11px] uppercase tracking-widest text-[#6B6257] font-semibold mb-2">
                       Pass Progression: Reference → Blockout → Shading/NPR → Paintover → Final
                     </div>
                     <div className="grid grid-cols-5 gap-2">
                       {project.processSteps.map((step) => (
                         <div
                           key={step.stage}
-                          className="rounded-lg bg-[#0c0b0e] border border-[#2a2630] overflow-hidden"
+                          className="rounded-lg bg-[#F6F1E7] border border-[#D8CEBE] overflow-hidden"
                         >
                           <img
                             src={step.thumb}
@@ -427,7 +383,7 @@ const DigitalArtistPage = () => {
                             loading="lazy"
                             className="w-full aspect-[4/3] object-cover"
                           />
-                          <div className="px-2 py-1 text-[10px] text-[#d8d1e0] truncate">
+                          <div className="px-2 py-1 text-[10px] text-[#3F3932] font-medium truncate">
                             {step.stage}
                           </div>
                         </div>
@@ -438,13 +394,13 @@ const DigitalArtistPage = () => {
               </div>
 
               {/* Contact Sheet Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#2a2630]/80">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#D8CEBE]">
                 {project.gallery.map((item, idx) => (
                   <button
                     key={item.src}
                     type="button"
                     onClick={() => setSelectedStudy({ project, index: idx })}
-                    className="group relative rounded-xl overflow-hidden border border-[#2a2630] bg-[#0c0b0e] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+                    className="group relative rounded-xl overflow-hidden border border-[#D8CEBE] bg-[#F6F1E7] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2593F]"
                   >
                     <img
                       src={item.srcSm || item.src}
@@ -460,11 +416,11 @@ const DigitalArtistPage = () => {
                       loading="lazy"
                       className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
-                    <div className="p-2.5 bg-[#18151d] border-t border-[#2a2630]">
-                      <p className="text-xs text-[#f3efe6] line-clamp-1 font-medium">
+                    <div className="p-2.5 bg-[#F6F1E7] border-t border-[#D8CEBE]">
+                      <p className="text-xs text-[#1E1B18] line-clamp-1 font-medium">
                         {item.caption}
                       </p>
-                      <span className="text-[10px] text-[#9a92a6]">
+                      <span className="text-[10px] text-[#6B6257]">
                         {item.studyLabel}
                       </span>
                     </div>
@@ -475,21 +431,21 @@ const DigitalArtistPage = () => {
           ))}
         </div>
 
-        <p className="mt-6 text-xs text-[#b8b0c4] text-center border border-[#2a2630] bg-[#141218] rounded-full py-2.5 px-5">
+        <p className="mt-6 text-xs text-[#5C544B] text-center border border-[#D8CEBE] bg-[#EFE8DA] rounded-full py-2.5 px-5 font-medium">
           Client work is under NDA; samples shown are personal studies.
         </p>
       </section>
 
       {/* 3. RETOUCHING & COMPOSITING (A/B WIPE) */}
-      <section id="retouching" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#2a2630]">
+      <section id="retouching" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="mb-8">
-          <span className="text-xs uppercase tracking-widest text-[#f59e0b] font-semibold">
+          <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
             Compositor A/B Wipe
           </span>
-          <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#f3efe6] mt-1">
+          <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#1E1B18] mt-1">
             Retouching, Color Matching & Cleanup
           </h2>
-          <p className="text-sm text-[#b8b0c4] mt-1.5 max-w-2xl">
+          <p className="text-sm text-[#5C544B] mt-1.5 max-w-2xl">
             Drag the wipe handle or use Left/Right arrow keys to compare raw plates against final cleaned and color-graded deliverables.
           </p>
         </div>
@@ -502,16 +458,16 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 4. MULTI-VARIANT CONSISTENCY */}
-      <section id="variants" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#2a2630]">
+      <section id="variants" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <span className="text-xs uppercase tracking-widest text-[#f59e0b] font-semibold">
+            <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
               Colorway & Glaze Matrix
             </span>
-            <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#f3efe6] mt-1">
+            <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#1E1B18] mt-1">
               {MULTI_VARIANT_DATA.title}
             </h2>
-            <p className="text-sm text-[#b8b0c4] mt-1.5 max-w-2xl">
+            <p className="text-sm text-[#5C544B] mt-1.5 max-w-2xl">
               {MULTI_VARIANT_DATA.description}
             </p>
           </div>
@@ -519,34 +475,34 @@ const DigitalArtistPage = () => {
           <button
             type="button"
             onClick={() => setShowMasterSheet((prev) => !prev)}
-            className="px-4 py-2 rounded-full bg-[#141218] border border-[#2a2630] hover:border-[#f59e0b] text-xs text-[#f3efe6] font-medium transition-colors self-start md:self-auto"
+            className="px-4 py-2 rounded-full bg-[#EFE8DA] border border-[#D8CEBE] hover:border-[#C2593F] text-xs text-[#1E1B18] font-semibold transition-colors self-start md:self-auto"
           >
             {showMasterSheet ? 'Show Individual Swatch Tiles' : 'Show Full 8-Variant Sheet'}
           </button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <aside className="lg:col-span-4 rounded-2xl bg-[#141218] border border-[#2a2630] p-5 space-y-4">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#f59e0b] font-semibold">
+          <aside className="lg:col-span-4 rounded-2xl bg-[#EFE8DA] border border-[#D8CEBE] p-5 space-y-4">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
               <Lock className="w-4 h-4" />
               <span>Locked Parameters Across Set</span>
             </div>
             <ul className="space-y-3">
               {MULTI_VARIANT_DATA.lockedAttributes.map((attr) => (
-                <li key={attr.label} className="border-b border-[#2a2630]/80 pb-2.5 last:border-b-0 last:pb-0">
-                  <div className="text-xs font-semibold text-[#f3efe6]">{attr.label}</div>
-                  <div className="text-xs text-[#b8b0c4] mt-0.5">{attr.detail}</div>
+                <li key={attr.label} className="border-b border-[#D8CEBE] pb-2.5 last:border-b-0 last:pb-0">
+                  <div className="text-xs font-semibold text-[#1E1B18]">{attr.label}</div>
+                  <div className="text-xs text-[#5C544B] mt-0.5">{attr.detail}</div>
                 </li>
               ))}
             </ul>
-            <div className="text-[11px] text-[#9a92a6] pt-1">
+            <div className="text-[11px] text-[#6B6257] pt-1">
               All tiles: Personal study / concept work
             </div>
           </aside>
 
           <div className="lg:col-span-8">
             {showMasterSheet ? (
-              <figure className="rounded-2xl overflow-hidden border border-[#2a2630] bg-[#141218]">
+              <figure className="rounded-2xl overflow-hidden border border-[#D8CEBE] bg-[#EFE8DA] p-2.5">
                 <img
                   src={MULTI_VARIANT_DATA.masterSheet.src}
                   srcSet={`${MULTI_VARIANT_DATA.masterSheet.srcSm} 640w, ${MULTI_VARIANT_DATA.masterSheet.src} ${MULTI_VARIANT_DATA.masterSheet.width}w`}
@@ -555,11 +511,11 @@ const DigitalArtistPage = () => {
                   height={MULTI_VARIANT_DATA.masterSheet.height}
                   alt={MULTI_VARIANT_DATA.masterSheet.alt}
                   loading="lazy"
-                  className="w-full h-auto object-cover"
+                  className="w-full h-auto object-cover rounded-xl"
                 />
-                <figcaption className="px-4 py-2.5 border-t border-[#2a2630] text-xs text-[#b8b0c4] flex justify-between">
+                <figcaption className="px-2 pt-2.5 text-xs text-[#5C544B] flex justify-between">
                   <span>4x2 Master Contact Sheet</span>
-                  <span className="text-[#f59e0b]">{MULTI_VARIANT_DATA.masterSheet.studyLabel}</span>
+                  <span className="text-[#C2593F] font-semibold">{MULTI_VARIANT_DATA.masterSheet.studyLabel}</span>
                 </figcaption>
               </figure>
             ) : (
@@ -567,7 +523,7 @@ const DigitalArtistPage = () => {
                 {MULTI_VARIANT_DATA.variants.map((variant) => (
                   <figure
                     key={variant.id}
-                    className="rounded-xl overflow-hidden border border-[#2a2630] bg-[#141218] flex flex-col"
+                    className="rounded-xl overflow-hidden border border-[#D8CEBE] bg-[#EFE8DA] flex flex-col"
                   >
                     <img
                       src={variant.src}
@@ -575,15 +531,15 @@ const DigitalArtistPage = () => {
                       height={variant.height}
                       alt={`${variant.name} ceramic and timber lantern variant`}
                       loading="lazy"
-                      className="w-full aspect-[8/9] object-cover bg-[#0c0b0e]"
+                      className="w-full aspect-[8/9] object-cover bg-[#1E1B18]"
                     />
-                    <figcaption className="p-2.5 border-t border-[#2a2630] flex items-center justify-between gap-2">
+                    <figcaption className="p-2.5 border-t border-[#D8CEBE] flex items-center justify-between gap-2">
                       <div>
-                        <div className="text-[10px] text-[#f59e0b] font-semibold">{variant.id}</div>
-                        <div className="text-xs font-medium text-[#f3efe6]">{variant.name}</div>
+                        <div className="text-[10px] text-[#C2593F] font-semibold">{variant.id}</div>
+                        <div className="text-xs font-medium text-[#1E1B18]">{variant.name}</div>
                       </div>
                       <span
-                        className="w-3.5 h-3.5 rounded-full border border-white/25 shrink-0"
+                        className="w-3.5 h-3.5 rounded-full border border-black/20 shrink-0"
                         style={{ backgroundColor: variant.swatch }}
                         aria-hidden="true"
                       />
@@ -597,12 +553,12 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 5. SKILLS & TOOLKIT */}
-      <section id="skills" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#2a2630]">
+      <section id="skills" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="mb-8">
-          <span className="text-xs uppercase tracking-widest text-[#f59e0b] font-semibold">
+          <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
             Studio Tool Rack
           </span>
-          <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#f3efe6] mt-1">
+          <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#1E1B18] mt-1">
             Software, Plug-ins & Production Capabilities
           </h2>
         </div>
@@ -611,9 +567,9 @@ const DigitalArtistPage = () => {
           {SKILL_GROUPS.map((group) => (
             <div
               key={group.title}
-              className="rounded-2xl bg-[#141218] border border-[#2a2630] p-5 space-y-3"
+              className="rounded-2xl bg-[#EFE8DA] border border-[#D8CEBE] p-5 space-y-3"
             >
-              <h3 className="text-sm uppercase tracking-wider text-[#f59e0b] font-semibold flex items-center gap-2">
+              <h3 className="text-sm uppercase tracking-wider text-[#C2593F] font-semibold flex items-center gap-2">
                 <Brush className="w-4 h-4" />
                 <span>{group.title}</span>
               </h3>
@@ -621,7 +577,7 @@ const DigitalArtistPage = () => {
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="px-3 py-1.5 rounded-lg bg-[#18151d] border border-[#2a2630] text-xs text-[#d8d1e0] leading-snug"
+                    className="px-3 py-1.5 rounded-lg bg-[#F6F1E7] border border-[#D8CEBE] text-xs text-[#3F3932] leading-snug"
                   >
                     {item}
                   </span>
@@ -633,12 +589,12 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 6. EXPERIENCE TIMELINE */}
-      <section id="experience" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#2a2630]">
+      <section id="experience" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="mb-8">
-          <span className="text-xs uppercase tracking-widest text-[#f59e0b] font-semibold">
+          <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
             Studio Credits
           </span>
-          <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#f3efe6] mt-1">
+          <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#1E1B18] mt-1">
             2.5 Years in Remote Production Pipelines
           </h2>
         </div>
@@ -647,23 +603,23 @@ const DigitalArtistPage = () => {
           {EXPERIENCE_ROLES.map((exp) => (
             <article
               key={exp.company}
-              className="rounded-2xl bg-[#141218] border border-[#2a2630] p-5 sm:p-6"
+              className="rounded-2xl bg-[#EFE8DA] border border-[#D8CEBE] p-5 sm:p-6"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#2a2630]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#D8CEBE]">
                 <div>
-                  <h3 className="text-lg sm:text-xl font-semibold text-[#f3efe6]">{exp.role}</h3>
-                  <p className="text-sm text-[#f59e0b] mt-0.5 font-medium">
+                  <h3 className="text-lg sm:text-xl font-semibold text-[#1E1B18]">{exp.role}</h3>
+                  <p className="text-sm text-[#C2593F] mt-0.5 font-semibold">
                     {exp.company} — {exp.location}
                   </p>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-[#18151d] border border-[#2a2630] text-xs text-[#f3efe6] shrink-0 self-start">
+                <span className="px-3 py-1 rounded-full bg-[#F6F1E7] border border-[#D8CEBE] text-xs text-[#1E1B18] font-medium shrink-0 self-start">
                   {exp.period}
                 </span>
               </div>
               <ul className="mt-4 space-y-2.5">
                 {exp.bullets.map((bullet) => (
-                  <li key={bullet} className="flex items-start gap-2.5 text-sm text-[#c4bdd0] leading-relaxed">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b] mt-2 shrink-0" />
+                  <li key={bullet} className="flex items-start gap-2.5 text-sm text-[#3F3932] leading-relaxed">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C2593F] mt-2 shrink-0" />
                     <span>{bullet}</span>
                   </li>
                 ))}
@@ -674,12 +630,12 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 7. WORKFLOW & DELIVERY */}
-      <section id="workflow" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#2a2630]">
+      <section id="workflow" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="mb-8">
-          <span className="text-xs uppercase tracking-widest text-[#f59e0b] font-semibold">
+          <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
             Pipeline & Handoff
           </span>
-          <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#f3efe6] mt-1">
+          <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#1E1B18] mt-1">
             Remote, Guideline-Driven Delivery
           </h2>
         </div>
@@ -688,15 +644,15 @@ const DigitalArtistPage = () => {
           {WORKFLOW_STEPS.map((wf) => (
             <div
               key={wf.step}
-              className="rounded-2xl bg-[#141218] border border-[#2a2630] p-5 flex flex-col justify-between gap-3"
+              className="rounded-2xl bg-[#EFE8DA] border border-[#D8CEBE] p-5 flex flex-col justify-between gap-3"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-semibold text-[#f59e0b]">Stage {wf.step}</span>
-                  <CheckCircle2 className="w-4 h-4 text-[#f59e0b]" />
+                  <span className="text-xs font-semibold text-[#3D6B58]">Stage {wf.step}</span>
+                  <CheckCircle2 className="w-4 h-4 text-[#3D6B58]" />
                 </div>
-                <h3 className="font-semibold text-base text-[#f3efe6]">{wf.title}</h3>
-                <p className="text-xs text-[#b8b0c4] mt-2 leading-relaxed">{wf.detail}</p>
+                <h3 className="font-semibold text-base text-[#1E1B18]">{wf.title}</h3>
+                <p className="text-xs text-[#5C544B] mt-2 leading-relaxed">{wf.detail}</p>
               </div>
             </div>
           ))}
@@ -704,19 +660,19 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 8. CERTIFICATIONS & EDUCATION */}
-      <section id="credentials" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#2a2630]">
+      <section id="credentials" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="mb-8">
-          <span className="text-xs uppercase tracking-widest text-[#f59e0b] font-semibold">
+          <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
             Training & Academics
           </span>
-          <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#f3efe6] mt-1">
+          <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#1E1B18] mt-1">
             Certifications & Education
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 rounded-2xl bg-[#141218] border border-[#2a2630] p-5 sm:p-6 space-y-4">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#f59e0b] font-semibold">
+          <div className="lg:col-span-7 rounded-2xl bg-[#EFE8DA] border border-[#D8CEBE] p-5 sm:p-6 space-y-4">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
               <Award className="w-4 h-4" />
               <span>Certifications</span>
             </div>
@@ -724,20 +680,20 @@ const DigitalArtistPage = () => {
               {CERTIFICATIONS.map((cert) => (
                 <li
                   key={cert.title}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-[#2a2630]/80 pb-3 last:border-b-0 last:pb-0"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-[#D8CEBE] pb-3 last:border-b-0 last:pb-0"
                 >
                   <div>
-                    <div className="text-sm font-semibold text-[#f3efe6]">{cert.title}</div>
-                    <div className="text-xs text-[#b8b0c4]">{cert.issuer}</div>
+                    <div className="text-sm font-semibold text-[#1E1B18]">{cert.title}</div>
+                    <div className="text-xs text-[#5C544B]">{cert.issuer}</div>
                   </div>
-                  <span className="text-xs text-[#f59e0b] font-medium shrink-0">{cert.date}</span>
+                  <span className="text-xs text-[#C2593F] font-semibold shrink-0">{cert.date}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl bg-[#141218] border border-[#2a2630] p-5 sm:p-6 space-y-4">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#f59e0b] font-semibold">
+          <div className="lg:col-span-5 rounded-2xl bg-[#EFE8DA] border border-[#D8CEBE] p-5 sm:p-6 space-y-4">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#3D6B58] font-semibold">
               <GraduationCap className="w-4 h-4" />
               <span>Education</span>
             </div>
@@ -745,13 +701,13 @@ const DigitalArtistPage = () => {
               {EDUCATION_ITEMS.map((edu) => (
                 <li
                   key={edu.degree}
-                  className="border-b border-[#2a2630]/80 pb-4 last:border-b-0 last:pb-0"
+                  className="border-b border-[#D8CEBE] pb-4 last:border-b-0 last:pb-0"
                 >
-                  <div className="text-sm font-semibold text-[#f3efe6]">{edu.degree}</div>
-                  <div className="text-xs text-[#b8b0c4] mt-0.5">{edu.institution}</div>
+                  <div className="text-sm font-semibold text-[#1E1B18]">{edu.degree}</div>
+                  <div className="text-xs text-[#5C544B] mt-0.5">{edu.institution}</div>
                   <div className="flex items-center justify-between mt-2 text-xs">
-                    <span className="text-[#9a92a6]">{edu.period}</span>
-                    <span className="text-[#f59e0b] font-semibold">{edu.score}</span>
+                    <span className="text-[#6B6257]">{edu.period}</span>
+                    <span className="text-[#3D6B58] font-semibold">{edu.score}</span>
                   </div>
                 </li>
               ))}
@@ -761,21 +717,21 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 9. AVAILABILITY + CONTACT */}
-      <section id="contact" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#2a2630]">
-        <div className="rounded-2xl bg-[#141218] border border-[#2a2630] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <section id="contact" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
+        <div className="rounded-2xl bg-[#EFE8DA] border border-[#D8CEBE] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#18151d] border border-[#f59e0b]/40 text-xs text-[#f59e0b]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6F1E7] border border-[#C2593F]/40 text-xs text-[#C2593F] font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Remote Contract Availability</span>
             </div>
-            <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#f3efe6]">
+            <h2 style={displaySerif} className="text-3xl sm:text-4xl font-semibold text-[#1E1B18]">
               Ready for Guideline-Driven 2D/3D Production
             </h2>
-            <p className="text-sm text-[#c4bdd0] leading-relaxed">{ARTIST_PROFILE.availability}</p>
-            <div className="flex flex-wrap gap-2 text-xs text-[#b8b0c4]">
-              <span className="text-[#f3efe6] font-medium">Languages:</span>
+            <p className="text-sm text-[#4A4239] leading-relaxed">{ARTIST_PROFILE.availability}</p>
+            <div className="flex flex-wrap gap-2 text-xs text-[#5C544B]">
+              <span className="text-[#1E1B18] font-semibold">Languages:</span>
               {ARTIST_PROFILE.languages.map((lang) => (
-                <span key={lang} className="px-2.5 py-0.5 rounded-full bg-[#18151d] border border-[#2a2630]">
+                <span key={lang} className="px-2.5 py-0.5 rounded-full bg-[#F6F1E7] border border-[#D8CEBE]">
                   {lang}
                 </span>
               ))}
@@ -785,7 +741,7 @@ const DigitalArtistPage = () => {
           <div className="lg:col-span-5 flex flex-col gap-3">
             <a
               href={`mailto:${ARTIST_PROFILE.contact.email}`}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#f59e0b] text-black text-xs font-bold uppercase tracking-wider hover:bg-[#fbbf24] transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#C2593F] text-[#F6F1E7] text-xs font-semibold uppercase tracking-wider hover:bg-[#a94931] transition-colors"
             >
               <Mail className="w-4 h-4" />
               <span>Email {ARTIST_PROFILE.contact.email}</span>
@@ -794,37 +750,37 @@ const DigitalArtistPage = () => {
             <a
               href={ARTIST_PROFILE.contact.resumeUrl}
               download="Venkatasiva_Reddy_Digital_Artist_Resume.pdf"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#18151d] border border-[#2a2630] hover:border-[#f59e0b] text-[#f3efe6] text-xs font-medium uppercase tracking-wider transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#F6F1E7] border border-[#D8CEBE] hover:border-[#C2593F] text-[#1E1B18] text-xs font-semibold uppercase tracking-wider transition-colors"
             >
-              <Download className="w-4 h-4 text-[#f59e0b]" />
+              <Download className="w-4 h-4 text-[#C2593F]" />
               <span>Download resume</span>
             </a>
 
             <div className="grid grid-cols-3 gap-2 pt-1">
               <a
                 href={`tel:${ARTIST_PROFILE.contact.phone.replace(/\s+/g, '')}`}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-[#18151d] border border-[#2a2630] hover:border-[#f59e0b] text-xs text-[#d8d1e0] hover:text-white transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-[#F6F1E7] border border-[#D8CEBE] hover:border-[#C2593F] text-xs text-[#3F3932] hover:text-[#1E1B18] transition-colors"
                 title={ARTIST_PROFILE.contact.phone}
               >
-                <Phone className="w-3.5 h-3.5 text-[#f59e0b]" />
+                <Phone className="w-3.5 h-3.5 text-[#C2593F]" />
                 <span>Call</span>
               </a>
               <a
                 href={ARTIST_PROFILE.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-[#18151d] border border-[#2a2630] hover:border-[#f59e0b] text-xs text-[#d8d1e0] hover:text-white transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-[#F6F1E7] border border-[#D8CEBE] hover:border-[#C2593F] text-xs text-[#3F3932] hover:text-[#1E1B18] transition-colors"
               >
-                <Linkedin className="w-3.5 h-3.5 text-[#f59e0b]" />
+                <Linkedin className="w-3.5 h-3.5 text-[#C2593F]" />
                 <span>LinkedIn</span>
               </a>
               <a
                 href={ARTIST_PROFILE.contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-[#18151d] border border-[#2a2630] hover:border-[#f59e0b] text-xs text-[#d8d1e0] hover:text-white transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-[#F6F1E7] border border-[#D8CEBE] hover:border-[#C2593F] text-xs text-[#3F3932] hover:text-[#1E1B18] transition-colors"
               >
-                <Github className="w-3.5 h-3.5 text-[#f59e0b]" />
+                <Github className="w-3.5 h-3.5 text-[#C2593F]" />
                 <span>GitHub</span>
               </a>
             </div>
