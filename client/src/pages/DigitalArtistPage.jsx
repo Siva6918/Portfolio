@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { motion, MotionConfig } from 'framer-motion';
 import {
   ArrowDown,
   Award,
@@ -42,10 +43,19 @@ const CANONICAL_URL = 'https://portfolio-azure-theta-94.vercel.app/digital-artis
 
 const displaySerif = { fontFamily: "'Cormorant Garamond', Georgia, serif" };
 
+const VIEWPORT_PASSES = [
+  { id: 'beauty', label: 'Final Beauty', filter: 'none', badge: 'NPR + Redshift' },
+  { id: 'ink', label: 'NPR Contrast', filter: 'contrast(1.35) saturate(0.85)', badge: 'Sketch & Toon' },
+  { id: 'warm', label: 'Warm Key Grade', filter: 'sepia(0.22) saturate(1.25) contrast(1.06)', badge: 'Amber Key LUT' },
+  { id: 'value', label: 'Value Check', filter: 'grayscale(1) contrast(1.18)', badge: 'Luminance Pass' },
+];
+
 const DigitalArtistPage = () => {
   const [selectedStudy, setSelectedStudy] = useState(null);
   const [activeFilter, setActiveFilter] = useState('ALL');
   const [showMasterSheet, setShowMasterSheet] = useState(false);
+  const [viewportPass, setViewportPass] = useState('beauty');
+  const [selectedVariant, setSelectedVariant] = useState(MULTI_VARIANT_DATA.variants[0]);
 
   // Page-level SEO meta tags & JSON-LD Person schema (restored on unmount)
   useEffect(() => {
@@ -130,13 +140,16 @@ const DigitalArtistPage = () => {
       ? PORTFOLIO_PROJECTS
       : PORTFOLIO_PROJECTS.filter((p) => p.code === activeFilter);
 
+  const activePassObj = VIEWPORT_PASSES.find((p) => p.id === viewportPass) || VIEWPORT_PASSES[0];
+
   return (
+    <MotionConfig reducedMotion="user">
     <div
       className="min-h-screen pt-20 sm:pt-24 text-[#1E1B18]"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       {/* 1. HERO — ARCHIVAL STUDIO & 3D VIEWPORT */}
-      <section id="hero" className="max-w-[1400px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-16">
+      <section id="hero" className="scroll-mt-20 max-w-[1400px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFE8DA] border border-[#D8CEBE] text-xs text-[#5C544B]">
@@ -213,17 +226,33 @@ const DigitalArtistPage = () => {
           </div>
 
           {/* Matted Gallery Viewport Frame */}
-          <div className="lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-6"
+          >
             <figure className="relative rounded-2xl overflow-hidden border border-[#D8CEBE] bg-[#EFE8DA] p-3 shadow-lg">
-              <div className="flex items-center justify-between px-3 py-2 mb-2 rounded-lg bg-[#F6F1E7] border border-[#D8CEBE] text-[11px] text-[#5C544B]">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 mb-2 rounded-lg bg-[#F6F1E7] border border-[#D8CEBE] text-[11px] text-[#5C544B]">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#3D6B58]" />
-                  <span className="font-semibold text-[#1E1B18]">Viewport · CAM_01 (Perspective)</span>
+                  <span className="w-2 h-2 rounded-full bg-[#3D6B58] animate-pulse" />
+                  <span className="font-semibold text-[#1E1B18]">Viewport · CAM_01</span>
                 </div>
-                <div className="flex items-center gap-3 text-[10px] text-[#6B6257]">
-                  <span>NPR + Redshift</span>
-                  <span>sRGB</span>
-                  <span className="text-[#C2593F] font-semibold">100%</span>
+                <div className="flex items-center gap-1" role="group" aria-label="Viewport render pass">
+                  {VIEWPORT_PASSES.map((pass) => (
+                    <button
+                      key={pass.id}
+                      type="button"
+                      onClick={() => setViewportPass(pass.id)}
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors ${
+                        viewportPass === pass.id
+                          ? 'bg-[#C2593F] text-[#F6F1E7]'
+                          : 'text-[#5C544B] hover:bg-[#EFE8DA]'
+                      }`}
+                    >
+                      {pass.label}
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -237,8 +266,12 @@ const DigitalArtistPage = () => {
                   alt={HERO_MEDIA.main.alt}
                   loading="eager"
                   fetchPriority="high"
-                  className="w-full h-auto object-cover block"
+                  style={{ filter: activePassObj.filter }}
+                  className="w-full h-auto object-cover block transition-[filter] duration-300"
                 />
+                <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#1E1B18]/80 text-[10px] text-[#F6F1E7] border border-white/15">
+                  {activePassObj.badge}
+                </span>
               </div>
 
               <figcaption className="flex items-center justify-between pt-3 px-1 text-xs text-[#5C544B]">
@@ -248,7 +281,7 @@ const DigitalArtistPage = () => {
                 </span>
               </figcaption>
             </figure>
-          </div>
+          </motion.div>
         </div>
 
         {/* Artist Statement */}
@@ -261,7 +294,7 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 2. WORK GALLERY — CURATED ARTBOOK PLATES */}
-      <section id="gallery" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
+      <section id="gallery" className="scroll-mt-20 max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
@@ -437,7 +470,7 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 3. RETOUCHING & COMPOSITING (A/B WIPE) */}
-      <section id="retouching" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
+      <section id="retouching" className="scroll-mt-20 max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="mb-8">
           <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
             Compositor A/B Wipe
@@ -458,7 +491,7 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 4. MULTI-VARIANT CONSISTENCY */}
-      <section id="variants" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
+      <section id="variants" className="scroll-mt-20 max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
@@ -483,6 +516,30 @@ const DigitalArtistPage = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <aside className="lg:col-span-4 rounded-2xl bg-[#EFE8DA] border border-[#D8CEBE] p-5 space-y-4">
+            {/* Active Variant Inspector */}
+            <div className="rounded-xl bg-[#F6F1E7] border border-[#D8CEBE] p-3 flex items-center gap-3">
+              <img
+                src={selectedVariant.src}
+                width={selectedVariant.width}
+                height={selectedVariant.height}
+                alt={selectedVariant.name}
+                className="w-16 h-18 object-cover rounded-lg border border-[#D8CEBE] shrink-0"
+              />
+              <div className="min-w-0">
+                <div className="text-[10px] uppercase tracking-widest text-[#C2593F] font-semibold">
+                  Active Swatch · {selectedVariant.id}
+                </div>
+                <div className="text-sm font-semibold text-[#1E1B18] truncate">{selectedVariant.name}</div>
+                <div className="flex items-center gap-1.5 mt-1 text-[11px] text-[#5C544B]">
+                  <span
+                    className="w-3 h-3 rounded-full border border-black/20"
+                    style={{ backgroundColor: selectedVariant.swatch }}
+                  />
+                  <span>{selectedVariant.swatch}</span>
+                </div>
+              </div>
+            </div>
+
             <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
               <Lock className="w-4 h-4" />
               <span>Locked Parameters Across Set</span>
@@ -496,7 +553,7 @@ const DigitalArtistPage = () => {
               ))}
             </ul>
             <div className="text-[11px] text-[#6B6257] pt-1">
-              All tiles: Personal study / concept work
+              Click any tile to inspect colorway · Personal study / concept work
             </div>
           </aside>
 
@@ -520,32 +577,41 @@ const DigitalArtistPage = () => {
               </figure>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {MULTI_VARIANT_DATA.variants.map((variant) => (
-                  <figure
-                    key={variant.id}
-                    className="rounded-xl overflow-hidden border border-[#D8CEBE] bg-[#EFE8DA] flex flex-col"
-                  >
-                    <img
-                      src={variant.src}
-                      width={variant.width}
-                      height={variant.height}
-                      alt={`${variant.name} ceramic and timber lantern variant`}
-                      loading="lazy"
-                      className="w-full aspect-[8/9] object-cover bg-[#1E1B18]"
-                    />
-                    <figcaption className="p-2.5 border-t border-[#D8CEBE] flex items-center justify-between gap-2">
-                      <div>
-                        <div className="text-[10px] text-[#C2593F] font-semibold">{variant.id}</div>
-                        <div className="text-xs font-medium text-[#1E1B18]">{variant.name}</div>
-                      </div>
-                      <span
-                        className="w-3.5 h-3.5 rounded-full border border-black/20 shrink-0"
-                        style={{ backgroundColor: variant.swatch }}
-                        aria-hidden="true"
+                {MULTI_VARIANT_DATA.variants.map((variant) => {
+                  const isSelected = selectedVariant.id === variant.id;
+                  return (
+                    <button
+                      key={variant.id}
+                      type="button"
+                      onClick={() => setSelectedVariant(variant)}
+                      className={`rounded-xl overflow-hidden border bg-[#EFE8DA] flex flex-col text-left transition-all hover:-translate-y-0.5 ${
+                        isSelected
+                          ? 'border-[#C2593F] ring-2 ring-[#C2593F]/40 shadow-md'
+                          : 'border-[#D8CEBE] hover:border-[#C2593F]/60'
+                      }`}
+                    >
+                      <img
+                        src={variant.src}
+                        width={variant.width}
+                        height={variant.height}
+                        alt={`${variant.name} ceramic and timber lantern variant`}
+                        loading="lazy"
+                        className="w-full aspect-[8/9] object-cover bg-[#1E1B18]"
                       />
-                    </figcaption>
-                  </figure>
-                ))}
+                      <div className="p-2.5 border-t border-[#D8CEBE] w-full flex items-center justify-between gap-2">
+                        <div>
+                          <div className="text-[10px] text-[#C2593F] font-semibold">{variant.id}</div>
+                          <div className="text-xs font-medium text-[#1E1B18]">{variant.name}</div>
+                        </div>
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-black/20 shrink-0"
+                          style={{ backgroundColor: variant.swatch }}
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -553,7 +619,7 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 5. SKILLS & TOOLKIT */}
-      <section id="skills" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
+      <section id="skills" className="scroll-mt-20 max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="mb-8">
           <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
             Studio Tool Rack
@@ -589,7 +655,7 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 6. EXPERIENCE TIMELINE */}
-      <section id="experience" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
+      <section id="experience" className="scroll-mt-20 max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="mb-8">
           <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
             Studio Credits
@@ -630,7 +696,7 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 7. WORKFLOW & DELIVERY */}
-      <section id="workflow" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
+      <section id="workflow" className="scroll-mt-20 max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="mb-8">
           <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
             Pipeline & Handoff
@@ -660,7 +726,7 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 8. CERTIFICATIONS & EDUCATION */}
-      <section id="credentials" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
+      <section id="credentials" className="scroll-mt-20 max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="mb-8">
           <span className="text-xs uppercase tracking-widest text-[#C2593F] font-semibold">
             Training & Academics
@@ -717,7 +783,7 @@ const DigitalArtistPage = () => {
       </section>
 
       {/* 9. AVAILABILITY + CONTACT */}
-      <section id="contact" className="max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
+      <section id="contact" className="scroll-mt-20 max-w-[1400px] mx-auto px-4 sm:px-8 py-14 border-t border-[#D8CEBE]">
         <div className="rounded-2xl bg-[#EFE8DA] border border-[#D8CEBE] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6F1E7] border border-[#C2593F]/40 text-xs text-[#C2593F] font-semibold">
@@ -797,6 +863,7 @@ const DigitalArtistPage = () => {
         />
       )}
     </div>
+    </MotionConfig>
   );
 };
 

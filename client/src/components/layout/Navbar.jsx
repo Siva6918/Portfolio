@@ -69,10 +69,38 @@ const Navbar = () => {
     location.pathname.startsWith('/digital-artist') ||
     location.pathname.startsWith('/role/digital-artist');
 
+  const [activeArtistSection, setActiveArtistSection] = useState('gallery');
+  const [scrollPct, setScrollPct] = useState(0);
+
+  useEffect(() => {
+    if (!isArtist) return;
+    const sectionIds = ['hero', 'gallery', 'retouching', 'variants', 'skills', 'experience', 'workflow', 'credentials', 'contact'];
+    const onScroll = () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollPct(docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0);
+      const offset = window.scrollY + 140;
+      let current = 'gallery';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= offset) {
+          current = id;
+        }
+      }
+      setActiveArtistSection(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isArtist]);
+
   const { scrollDirection, isScrolled } = useScrollDirection();
   
-  // Navbar background
-  const navTransform = scrollDirection === 'down' && isScrolled ? '-translate-y-full' : 'translate-y-0';
+  // Navbar background (Atelier navbar stays pinned so clicking sections never hides it)
+  const navTransform = isArtist
+    ? 'translate-y-0'
+    : scrollDirection === 'down' && isScrolled
+      ? '-translate-y-full'
+      : 'translate-y-0';
   const navBackground = isArtist
     ? isScrolled
       ? 'bg-[#F6F1E7]/95 shadow-[0_4px_24px_rgba(30,27,24,0.08)] backdrop-blur-xl border-[#D8CEBE]'
@@ -113,16 +141,25 @@ const Navbar = () => {
             </span>
           </a>
 
-          <div className="hidden lg:flex items-center gap-2">
-            {artistSections.map((sec) => (
-              <a
-                key={sec.href}
-                href={sec.href}
-                className="px-3 py-1.5 rounded-full text-xs font-medium text-[#5C544B] hover:text-[#1E1B18] hover:bg-[#EFE8DA] transition-colors"
-              >
-                {sec.name}
-              </a>
-            ))}
+          <div className="hidden lg:flex items-center gap-1.5">
+            {artistSections.map((sec) => {
+              const secId = sec.href.replace('#', '');
+              const isCurrent = activeArtistSection === secId;
+              return (
+                <a
+                  key={sec.href}
+                  href={sec.href}
+                  onClick={() => setActiveArtistSection(secId)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                    isCurrent
+                      ? 'bg-[#C2593F] text-[#F6F1E7] font-semibold shadow-sm'
+                      : 'text-[#5C544B] hover:text-[#1E1B18] hover:bg-[#EFE8DA]'
+                  }`}
+                >
+                  {sec.name}
+                </a>
+              );
+            })}
 
             {/* Roles Dropdown Switcher (Atelier Light Theme) */}
             <div className="relative ml-2" ref={rolesRef}>
@@ -236,6 +273,13 @@ const Navbar = () => {
             </div>
           </div>
         )}
+        {/* Subtle Atelier scroll progress hairline */}
+        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D8CEBE]/40 pointer-events-none">
+          <div
+            className="h-full bg-[#C2593F] transition-[width] duration-150 ease-out"
+            style={{ width: `${scrollPct}%` }}
+          />
+        </div>
       </nav>
     );
   }
