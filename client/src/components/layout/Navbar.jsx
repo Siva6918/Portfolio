@@ -240,21 +240,6 @@ const Navbar = () => {
 
         {mobileMenuOpen && (
           <div className="absolute top-full left-0 w-full bg-[#F6F1E7] border-b border-[#D8CEBE] lg:hidden flex flex-col px-6 py-5 space-y-4 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {ROLE_PORTFOLIOS.map((item) => (
-                <Link
-                  key={item.href}
-                  to={item.href}
-                  className="p-2.5 rounded-xl border border-[#D8CEBE] bg-[#EFE8DA] text-[#1E1B18] flex items-center gap-2.5"
-                >
-                  <span className="text-base leading-none shrink-0" aria-hidden="true">{item.emoji}</span>
-                  <div>
-                    <div className="text-xs font-semibold">{item.title}</div>
-                    <div className="text-[10px] text-[#6B6257]">{item.subtitle}</div>
-                  </div>
-                </Link>
-              ))}
-            </div>
             <div className="grid grid-cols-2 gap-2 pt-1">
               {artistSections.map((sec) => (
                 <a
@@ -436,22 +421,6 @@ const Navbar = () => {
       {/* Mobile Menu - All 11 Sections Visible */}
       {mobileMenuOpen && (
         <div className="absolute top-full left-0 w-full bg-[#08080a] border-b border-[#242834] lg:hidden flex flex-col px-6 py-6 space-y-4 shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {ROLE_PORTFOLIOS.map((item) => (
-              <Link
-                key={item.href}
-                to={item.href}
-                className="p-2.5 rounded-lg border border-[#242834] bg-[#101016] text-iceSilver hover:border-marigold flex items-center gap-2.5"
-              >
-                <span className="text-base leading-none shrink-0" aria-hidden="true">{item.emoji}</span>
-                <div>
-                  <div className="text-xs font-grotesk font-semibold">{item.title}</div>
-                  <div className="text-[10px] font-mono text-iceSilver-dark">{item.subtitle}</div>
-                </div>
-              </Link>
-            ))}
-          </div>
-
           <div className="text-xs font-mono text-iceSilver-dark uppercase tracking-widest border-b border-[#242834] pb-2 flex items-center justify-between">
             <span>Portfolio Sections</span>
             <span className="text-marigold font-bold">11 SECTIONS</span>
