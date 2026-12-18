@@ -34,6 +34,7 @@ import ContactPage from './pages/ContactPage';
 import ResumePage from './pages/ResumePage';
 import NowPage from './pages/NowPage';
 import PlaygroundPage from './pages/PlaygroundPage';
+import DigitalArtistPage from './pages/DigitalArtistPage';
 import { checkHealth } from './services/api';
 
 // Scroll to top on every route change
@@ -59,6 +60,21 @@ const ServerWakeup = () => {
 const DynamicBackground = () => {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith('/admin');
+  const isArtist =
+    location.pathname.startsWith('/digital-artist') ||
+    location.pathname.startsWith('/role/digital-artist');
+  if (isArtist) {
+    return (
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none z-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 158, 11, 0.08), transparent 65%), radial-gradient(ellipse 60% 40% at 90% 80%, rgba(224, 122, 95, 0.06), transparent 60%), #0c0b0e',
+        }}
+      />
+    );
+  }
   return isAdmin ? <AdminBackground /> : <PortfolioBackground />;
 };
 
@@ -67,12 +83,15 @@ function AppInner() {
   const location = useLocation();
   const isHome = location.pathname === '/';
   const isAdmin = location.pathname.startsWith('/admin');
+  const isArtist =
+    location.pathname.startsWith('/digital-artist') ||
+    location.pathname.startsWith('/role/digital-artist');
   const [showLoader, setShowLoader] = useState(true);
 
-  // Show loader on every navigation
+  // Show loader on every navigation (skip developer telemetry loader on artist studio route)
   useEffect(() => {
-    setShowLoader(true);
-  }, [location.pathname]);
+    setShowLoader(!isArtist);
+  }, [location.pathname, isArtist]);
 
   return (
     <div className="relative min-h-screen flex flex-col bg-[#08080a] text-iceSilver font-sans transition-colors duration-300">
@@ -83,7 +102,7 @@ function AppInner() {
       {/* Loaders: premium preloader for home, specific for admin, slim page loader for others */}
       {showLoader && isHome && <Preloader onDone={() => setShowLoader(false)} />}
       {showLoader && isAdmin && <AdminPreloader onDone={() => setShowLoader(false)} />}
-      {showLoader && !isHome && !isAdmin && <PageLoader pathname={location.pathname} onDone={() => setShowLoader(false)} />}
+      {showLoader && !isHome && !isAdmin && !isArtist && <PageLoader pathname={location.pathname} onDone={() => setShowLoader(false)} />}
 
       <ScrollToTop />
       <ServerWakeup />
@@ -109,6 +128,8 @@ function AppInner() {
           <Route path="/certifications" element={<CertificationsPage />} />
           <Route path="/achievements" element={<AchievementsPage />} />
           <Route path="/playground" element={<PlaygroundPage />} />
+          <Route path="/digital-artist" element={<DigitalArtistPage />} />
+          <Route path="/role/digital-artist" element={<DigitalArtistPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/resume" element={<ResumePage />} />
           <Route path="/admin" element={<AdminSpacePage />} />

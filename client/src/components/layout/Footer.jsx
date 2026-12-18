@@ -28,6 +28,7 @@ const Footer = () => {
     { name: 'Certifications', path: '/certifications' },
     { name: 'Achievements', path: '/achievements' },
     { name: 'Playground', path: '/playground' },
+    { name: 'Digital Artist', path: '/digital-artist' },
     { name: 'Contact', path: '/contact' }
   ];
 
