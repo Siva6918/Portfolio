@@ -127,43 +127,10 @@ const Navbar = () => {
         className={`fixed top-0 w-full z-50 border-b transition-all duration-300 ease-editorial flex items-center ${isScrolled ? 'h-14' : 'h-16'
           } ${navTransform} ${navBackground}`}
       >
-        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-4">
-          <a
-            href="#hero"
-            className="flex items-center gap-2.5 text-[#1E1B18] hover:text-[#C2593F] transition-colors shrink-0"
-          >
-            <div className="p-1.5 rounded-full bg-[#C2593F] text-[#F6F1E7] shadow-sm">
-              <Palette className="w-4 h-4" />
-            </div>
-            <span
-              style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-              className="text-xl sm:text-2xl font-semibold tracking-tight"
-            >
-              Siva Reddy <span className="italic text-[#C2593F] font-normal">Atelier</span>
-            </span>
-          </a>
-
-          <div className="hidden lg:flex items-center gap-1.5">
-            {artistSections.map((sec) => {
-              const secId = sec.href.replace('#', '');
-              const isCurrent = activeArtistSection === secId;
-              return (
-                <a
-                  key={sec.href}
-                  href={sec.href}
-                  onClick={() => setActiveArtistSection(secId)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${isCurrent
-                      ? 'bg-[#C2593F] text-[#F6F1E7] font-semibold shadow-sm'
-                      : 'text-[#5C544B] hover:text-[#1E1B18] hover:bg-[#EFE8DA]'
-                    }`}
-                >
-                  {sec.name}
-                </a>
-              );
-            })}
-
-            {/* Portfolio Switcher Dropdown (Atelier Light Theme) */}
-            <div className="relative ml-2" ref={rolesRef}>
+        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            {/* Portfolio Switcher Dropdown (Left of Name - All Views) */}
+            <div className="relative" ref={rolesRef}>
               <button
                 type="button"
                 onClick={() => setRolesOpen((prev) => !prev)}
@@ -171,7 +138,7 @@ const Navbar = () => {
                 aria-haspopup="menu"
                 aria-label="Switch portfolio"
                 title="Switch portfolio"
-                className="px-2.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 border border-[#C2593F]/50 bg-[#EFE8DA] text-[#C2593F] hover:bg-[#E7DEC9] transition-colors"
+                className="px-2 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 border border-[#C2593F]/50 bg-[#EFE8DA] text-[#C2593F] hover:bg-[#E7DEC9] transition-colors"
               >
                 <span aria-hidden="true">🎨</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${rolesOpen ? 'rotate-180' : ''}`} />
@@ -181,7 +148,7 @@ const Navbar = () => {
                 <div
                   role="menu"
                   aria-label="Portfolios"
-                  className="absolute right-0 mt-2 w-72 rounded-2xl bg-[#F6F1E7] border border-[#D8CEBE] shadow-xl p-2 z-50"
+                  className="absolute left-0 mt-2 w-72 rounded-2xl bg-[#F6F1E7] border border-[#D8CEBE] shadow-xl p-2 z-50"
                 >
                   <div className="px-3 py-1.5 text-[10px] uppercase tracking-widest text-[#6B6257] border-b border-[#D8CEBE] mb-1 font-semibold">
                     ✨ Portfolios
@@ -210,6 +177,41 @@ const Navbar = () => {
                 </div>
               )}
             </div>
+
+            <a
+              href="#hero"
+              className="flex items-center gap-2 text-[#1E1B18] hover:text-[#C2593F] transition-colors shrink-0"
+            >
+              <div className="p-1.5 rounded-full bg-[#C2593F] text-[#F6F1E7] shadow-sm hidden sm:flex">
+                <Palette className="w-4 h-4" />
+              </div>
+              <span
+                style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+                className="text-lg sm:text-2xl font-semibold tracking-tight"
+              >
+                Siva Reddy <span className="italic text-[#C2593F] font-normal">Atelier</span>
+              </span>
+            </a>
+          </div>
+
+          <div className="hidden lg:flex items-center gap-1.5">
+            {artistSections.map((sec) => {
+              const secId = sec.href.replace('#', '');
+              const isCurrent = activeArtistSection === secId;
+              return (
+                <a
+                  key={sec.href}
+                  href={sec.href}
+                  onClick={() => setActiveArtistSection(secId)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${isCurrent
+                      ? 'bg-[#C2593F] text-[#F6F1E7] font-semibold shadow-sm'
+                      : 'text-[#5C544B] hover:text-[#1E1B18] hover:bg-[#EFE8DA]'
+                    }`}
+                >
+                  {sec.name}
+                </a>
+              );
+            })}
 
             <a
               href="#contact"
@@ -286,15 +288,74 @@ const Navbar = () => {
     <nav className={`fixed top-0 w-full z-50 border-b transition-all duration-300 ease-editorial flex items-center ${isScrolled ? 'h-14' : 'h-16 lg:h-18'} ${navTransform} ${navBackground}`}>
       <div className="w-full max-w-[1750px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
 
-        {/* Logo with Free Fire Flame Vibe */}
-        <Link to="/" className="text-base sm:text-lg font-bold font-grotesk tracking-widest text-iceSilver hover:text-marigold transition-colors flex items-center gap-2.5 shrink-0 group">
-          <div className="p-1.5 rounded-lg bg-gradient-to-tr from-marigold to-neonRose text-black shadow-md shadow-marigold/20 group-hover:scale-110 transition-transform">
-            <Flame className="w-4 h-4 fill-black" />
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          {/* Portfolio Switcher Dropdown (Left of Name - All Views) */}
+          <div className="relative" ref={rolesRef}>
+            <button
+              type="button"
+              onClick={() => setRolesOpen((prev) => !prev)}
+              aria-expanded={rolesOpen}
+              aria-haspopup="menu"
+              aria-label="Switch portfolio"
+              title="Switch portfolio"
+              className={`px-2 py-1 rounded-md text-[11px] xl:text-xs font-mono flex items-center gap-1 border transition-colors ${location.pathname.startsWith('/digital-artist') || location.pathname.startsWith('/role')
+                  ? 'border-marigold/60 bg-marigold/10 text-marigold font-bold'
+                  : 'border-[#242834] bg-[#101016] text-iceSilver hover:text-white hover:border-marigold/50'
+                }`}
+            >
+              <span aria-hidden="true">💻</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${rolesOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            {rolesOpen && (
+              <div
+                role="menu"
+                aria-label="Portfolios"
+                className="absolute left-0 mt-2 w-72 rounded-xl bg-[#101016] border border-[#242834] shadow-2xl p-2 z-50"
+              >
+                <div className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-widest text-iceSilver-dark border-b border-[#242834] mb-1">
+                  ✨ Portfolios
+                </div>
+                {ROLE_PORTFOLIOS.map((item) => {
+                  const current =
+                    item.href === '/'
+                      ? !location.pathname.startsWith('/digital-artist') && !location.pathname.startsWith('/role')
+                      : location.pathname.startsWith(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      to={item.href}
+                      role="menuitem"
+                      onClick={() => setRolesOpen(false)}
+                      className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${current
+                          ? 'bg-marigold/10 border border-marigold/40 text-white'
+                          : 'hover:bg-[#181822] text-iceSilver'
+                        }`}
+                    >
+                      <span className="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">{item.emoji}</span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-grotesk font-semibold leading-tight">{item.title}</div>
+                        <div className="text-[10px] font-mono text-iceSilver-dark mt-0.5 truncate">
+                          {item.subtitle}
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
           </div>
-          <span className="bg-gradient-to-r from-iceSilver via-white to-marigold bg-clip-text text-transparent font-extrabold">
-            SIVA REDDY
-          </span>
-        </Link>
+
+          {/* Logo with Free Fire Flame Vibe */}
+          <Link to="/" className="text-sm sm:text-lg font-bold font-grotesk tracking-widest text-iceSilver hover:text-marigold transition-colors flex items-center gap-2 shrink-0 group">
+            <div className="p-1.5 rounded-lg bg-gradient-to-tr from-marigold to-neonRose text-black shadow-md shadow-marigold/20 group-hover:scale-110 transition-transform hidden sm:flex">
+              <Flame className="w-4 h-4 fill-black" />
+            </div>
+            <span className="bg-gradient-to-r from-iceSilver via-white to-marigold bg-clip-text text-transparent font-extrabold">
+              SIVA REDDY
+            </span>
+          </Link>
+        </div>
 
         {/* Desktop Nav - Displaying ALL Sections directly with Theme Colors */}
         <div className="hidden lg:flex items-center gap-1 xl:gap-1.5 py-1">
@@ -345,63 +406,6 @@ const Navbar = () => {
                 </Link>
               );
             })}
-          </div>
-
-          {/* Portfolio Switcher Dropdown (outside overflow-x-auto so menu isn't clipped) */}
-          <div className="relative ml-1" ref={rolesRef}>
-            <button
-              type="button"
-              onClick={() => setRolesOpen((prev) => !prev)}
-              aria-expanded={rolesOpen}
-              aria-haspopup="menu"
-              aria-label="Switch portfolio"
-              title="Switch portfolio"
-              className={`px-2.5 py-1 rounded-md text-[11px] xl:text-xs font-mono flex items-center gap-1 border transition-colors ${location.pathname.startsWith('/digital-artist') || location.pathname.startsWith('/role')
-                  ? 'border-marigold/60 bg-marigold/10 text-marigold font-bold'
-                  : 'border-[#242834] bg-[#101016] text-iceSilver hover:text-white hover:border-marigold/50'
-                }`}
-            >
-              <span aria-hidden="true">💻</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${rolesOpen ? 'rotate-180' : ''}`} />
-            </button>
-
-            {rolesOpen && (
-              <div
-                role="menu"
-                aria-label="Portfolios"
-                className="absolute right-0 mt-2 w-72 rounded-xl bg-[#101016] border border-[#242834] shadow-2xl p-2 z-50"
-              >
-                <div className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-widest text-iceSilver-dark border-b border-[#242834] mb-1">
-                  ✨ Portfolios
-                </div>
-                {ROLE_PORTFOLIOS.map((item) => {
-                  const current =
-                    item.href === '/'
-                      ? !location.pathname.startsWith('/digital-artist') && !location.pathname.startsWith('/role')
-                      : location.pathname.startsWith(item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      to={item.href}
-                      role="menuitem"
-                      onClick={() => setRolesOpen(false)}
-                      className={`flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${current
-                          ? 'bg-marigold/10 border border-marigold/40 text-white'
-                          : 'hover:bg-[#181822] text-iceSilver'
-                        }`}
-                    >
-                      <span className="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">{item.emoji}</span>
-                      <div className="min-w-0">
-                        <div className="text-xs font-grotesk font-semibold leading-tight">{item.title}</div>
-                        <div className="text-[10px] font-mono text-iceSilver-dark mt-0.5 truncate">
-                          {item.subtitle}
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
           </div>
 
           <Link
