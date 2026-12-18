@@ -150,9 +150,7 @@ const Navbar = () => {
                   aria-label="Portfolios"
                   className="absolute left-0 mt-2 w-72 rounded-2xl bg-[#F6F1E7] border border-[#D8CEBE] shadow-xl p-2 z-50"
                 >
-                  <div className="px-3 py-1.5 text-[10px] uppercase tracking-widest text-[#6B6257] border-b border-[#D8CEBE] mb-1 font-semibold">
-                    ✨ Portfolios
-                  </div>
+                  <div className="space-y-1">
                   {ROLE_PORTFOLIOS.map((item) => {
                     const current = item.href !== '/';
                     return (
@@ -174,6 +172,7 @@ const Navbar = () => {
                       </Link>
                     );
                   })}
+                  </div>
                 </div>
               )}
             </div>
@@ -241,9 +240,6 @@ const Navbar = () => {
 
         {mobileMenuOpen && (
           <div className="absolute top-full left-0 w-full bg-[#F6F1E7] border-b border-[#D8CEBE] lg:hidden flex flex-col px-6 py-5 space-y-4 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto">
-            <div className="text-[11px] uppercase tracking-widest text-[#6B6257] border-b border-[#D8CEBE] pb-2 font-semibold">
-              ✨ Portfolios
-            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {ROLE_PORTFOLIOS.map((item) => (
                 <Link
@@ -313,9 +309,7 @@ const Navbar = () => {
                 aria-label="Portfolios"
                 className="absolute left-0 mt-2 w-72 rounded-xl bg-[#101016] border border-[#242834] shadow-2xl p-2 z-50"
               >
-                <div className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-widest text-iceSilver-dark border-b border-[#242834] mb-1">
-                  ✨ Portfolios
-                </div>
+                <div className="space-y-1">
                 {ROLE_PORTFOLIOS.map((item) => {
                   const current =
                     item.href === '/'
@@ -342,6 +336,7 @@ const Navbar = () => {
                     </Link>
                   );
                 })}
+                </div>
               </div>
             )}
           </div>
@@ -441,10 +436,6 @@ const Navbar = () => {
       {/* Mobile Menu - All 11 Sections Visible */}
       {mobileMenuOpen && (
         <div className="absolute top-full left-0 w-full bg-[#08080a] border-b border-[#242834] lg:hidden flex flex-col px-6 py-6 space-y-4 shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto">
-          <div className="text-xs font-mono text-iceSilver-dark uppercase tracking-widest border-b border-[#242834] pb-2 flex items-center justify-between">
-            <span>✨ Portfolios</span>
-            <span className="text-marigold font-bold">SWITCH</span>
-          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {ROLE_PORTFOLIOS.map((item) => (
               <Link
