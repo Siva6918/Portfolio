@@ -36,6 +36,12 @@ const Footer = () => {
     { name: 'Contact', path: '/contact' }
   ];
 
+  const rawGithub = profile?.socials?.github;
+  const githubUrl =
+    rawGithub && !rawGithub.toLowerCase().includes('github.com/vasanreddy')
+      ? rawGithub
+      : 'https://github.com/Siva6918';
+
   if (isArtist) {
     return (
       <footer className="w-full border-t border-[#D8CEBE] py-14 mt-16 bg-[#EFE8DA] text-[#1E1B18]">
@@ -133,11 +139,12 @@ const Footer = () => {
         <div className="flex flex-col items-center md:items-end gap-6">
           <div className="flex items-center gap-6 text-iceSilver-dark">
             <a
-              href={profile?.socials?.github || "https://github.com/vasanreddy"}
+              href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackInteraction('github_click', 'Footer GitHub', 'Footer')}
               className="hover:text-marigold transition-colors"
+              aria-label="GitHub"
             >
               <Github className="w-5 h-5" />
             </a>
@@ -147,6 +154,7 @@ const Footer = () => {
               rel="noopener noreferrer"
               onClick={() => trackInteraction('linkedin_click', 'Footer LinkedIn', 'Footer')}
               className="hover:text-marigold transition-colors"
+              aria-label="LinkedIn"
             >
               <Linkedin className="w-5 h-5" />
             </a>
@@ -154,6 +162,7 @@ const Footer = () => {
               href={`mailto:${profile?.email || "vasanreddy1331@gmail.com"}`}
               onClick={() => trackInteraction('email_click', 'Footer Email', 'Footer')}
               className="hover:text-marigold transition-colors"
+              aria-label="Email"
             >
               <Mail className="w-5 h-5" />
             </a>
