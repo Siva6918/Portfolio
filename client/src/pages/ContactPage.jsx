@@ -49,7 +49,7 @@ const ContactPage = () => {
           <span className="tracking-widest uppercase font-bold">COMMUNICATIONS BEACON // DIRECT CHANNEL</span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl font-bold font-grotesk text-white mb-4">
+        <h1 className="text-2xl sm:text-3xl font-semibold font-grotesk text-white mb-3">
           Get in{' '}
           <span className="bg-gradient-to-r from-marigold via-neonRose to-iceSilver bg-clip-text text-transparent">
             Touch

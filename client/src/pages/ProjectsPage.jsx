@@ -4,7 +4,7 @@ import { getProjects, resolveMediaUrl } from '../services/api';
 import SkeletonLoader from '../components/common/SkeletonLoader';
 import RevealOnScroll from '../components/common/RevealOnScroll';
 import ProjectsConvoy from '../components/common/ProjectsConvoy';
-import { ArrowRight, Flame, Crosshair, Zap, Layers, ListFilter } from 'lucide-react';
+import { ArrowRight, Code2, Layers, ListFilter } from 'lucide-react';
 
 const ProjectsPage = () => {
   const [projects, setProjects] = useState([]);
@@ -39,12 +39,12 @@ const ProjectsPage = () => {
       <RevealOnScroll className="animate-fade-up">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-marigold uppercase tracking-widest mb-2 font-bold">
-              <Flame className="w-4 h-4 text-neonRose fill-neonRose" />
-              <span>TACTICAL ARSENAL // OPERATIONS</span>
+            <div className="flex items-center gap-2 text-xs font-mono text-marigold uppercase tracking-widest mb-2 font-semibold">
+              <Code2 className="w-4 h-4 text-[#38bdf8]" />
+              <span>ENGINEERING ARCHIVE // SELECTED WORK</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold font-grotesk text-iceSilver">
-              Work & <span className="bg-gradient-to-r from-marigold to-neonRose bg-clip-text text-transparent">Operations</span>
+            <h1 className="text-2xl sm:text-3xl font-semibold font-grotesk text-iceSilver">
+              Projects &amp; <span className="text-[#38bdf8]">Builds</span>
             </h1>
           </div>
           
@@ -91,7 +91,7 @@ const ProjectsPage = () => {
                 <div className="flex items-baseline gap-4">
                   <span className="text-editorial-textMuted font-mono text-sm">{(index + 1).toString().padStart(2, '0')}</span>
                   <Link to={`/work/${project.slug}`} className="group">
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-grotesk text-white font-bold group-hover:text-editorial-accent transition-colors">
+                    <h2 className="text-xl sm:text-2xl font-grotesk text-white font-semibold group-hover:text-editorial-accent transition-colors">
                       {project.title}
                     </h2>
                   </Link>

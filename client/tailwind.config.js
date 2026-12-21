@@ -48,8 +48,9 @@ export default {
         }
       },
       fontFamily: {
-        grotesk: ['Space Grotesk', 'sans-serif'],
-        mono: ['Fira Code', 'monospace']
+        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+        grotesk: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace']
       }
     },
   },

@@ -36,7 +36,7 @@ const ResumePage = () => {
       <RevealOnScroll className="animate-fade-up">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-6">
           <div>
-            <h1 className="text-4xl sm:text-5xl font-bold font-grotesk text-white mb-4 flex items-center gap-4">
+            <h1 className="text-2xl sm:text-3xl font-semibold font-grotesk text-white mb-3 flex items-center gap-3">
               <FileText className="w-8 h-8 text-editorial-accent" /> Resume
             </h1>
             <p className="text-editorial-textMuted font-mono text-xs uppercase tracking-widest">

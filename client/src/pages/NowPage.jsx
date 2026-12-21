@@ -45,7 +45,7 @@ const NowPage = () => {
           <span className="tracking-widest uppercase font-bold">LIVE TELEMETRY // CURRENT FOCUS</span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl font-bold mb-4 font-grotesk text-white">
+        <h1 className="text-2xl sm:text-3xl font-semibold mb-3 font-grotesk text-white">
           Active Focus &{' '}
           <span className="bg-gradient-to-r from-marigold via-neonRose to-iceSilver bg-clip-text text-transparent">
             Telemetry /now
@@ -93,7 +93,7 @@ const NowPage = () => {
               <span className="w-2 h-2 rounded-full bg-solarAmber" />
               04 // UP NEXT ON RADAR
             </h2>
-            <p className="font-grotesk text-xl text-white">{profile?.nowNext || 'Full-time software engineering roles, hackathon championships, and Grandmaster Free Fire rank'}</p>
+            <p className="font-grotesk text-base text-white">{profile?.nowNext || 'Software Engineering & AI Evaluation roles (B.Tech CSE graduating April 2027)'}</p>
           </section>
         </RevealOnScroll>
       </div>

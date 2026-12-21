@@ -3,7 +3,7 @@ import { getSkills, resolveMediaUrl } from '../services/api';
 import SkeletonLoader from '../components/common/SkeletonLoader';
 import RevealOnScroll from '../components/common/RevealOnScroll';
 
-import { Search, Flame } from 'lucide-react';
+import { Search, Code2 } from 'lucide-react';
 
 const SkillsPage = () => {
   const [skills, setSkills] = useState([]);
@@ -46,12 +46,12 @@ const SkillsPage = () => {
   return (
     <div className="section-container pt-32">
       <RevealOnScroll className="animate-fade-up">
-        <div className="flex items-center gap-2 text-xs font-mono text-marigold uppercase tracking-widest mb-2 font-bold">
-          <Flame className="w-4 h-4 text-neonRose fill-neonRose" />
-          <span>LOADOUT ARSENAL // TECH STACK</span>
+        <div className="flex items-center gap-2 text-xs font-mono text-marigold uppercase tracking-widest mb-2 font-semibold">
+          <Code2 className="w-4 h-4 text-[#38bdf8]" />
+          <span>TECHNICAL STACK // SKILLS</span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-bold mb-8 font-grotesk text-iceSilver">
-          Skills & <span className="bg-gradient-to-r from-marigold to-neonRose bg-clip-text text-transparent">Arsenal</span>
+        <h1 className="text-2xl sm:text-3xl font-semibold mb-6 font-grotesk text-iceSilver">
+          Skills &amp; <span className="text-[#38bdf8]">Capabilities</span>
         </h1>
         
         <div className="relative max-w-md mb-16">

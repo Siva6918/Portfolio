@@ -27,7 +27,7 @@ const BlogPage = () => {
   return (
     <div className="section-container pt-32">
       <RevealOnScroll className="animate-fade-up">
-        <h1 className="text-4xl sm:text-5xl font-bold mb-8 font-grotesk text-white">Notes</h1>
+        <h1 className="text-2xl sm:text-3xl font-semibold mb-6 font-grotesk text-white">Notes</h1>
         <p className="text-editorial-textMuted font-mono text-sm max-w-2xl leading-relaxed mb-16 uppercase tracking-wider">
           Engineering notes, tutorials, and thoughts on software development.
         </p>

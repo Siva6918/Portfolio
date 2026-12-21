@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { getExperience, resolveMediaUrl } from '../services/api';
 import SkeletonLoader from '../components/common/SkeletonLoader';
 import RevealOnScroll from '../components/common/RevealOnScroll';
-import { ExternalLink, Award, Flame } from 'lucide-react';
+import { ExternalLink, Award, Terminal } from 'lucide-react';
 
 const ExperiencePage = () => {
   const [experience, setExperience] = useState([]);
@@ -34,12 +34,12 @@ const ExperiencePage = () => {
   return (
     <div className="section-container pt-32">
       <RevealOnScroll className="animate-fade-up">
-        <div className="flex items-center gap-2 text-xs font-mono text-marigold uppercase tracking-widest mb-2 font-bold">
-          <Flame className="w-4 h-4 text-neonRose fill-neonRose" />
-          <span>MISSION HISTORY // PROFESSIONAL TRACK</span>
+        <div className="flex items-center gap-2 text-xs font-mono text-marigold uppercase tracking-widest mb-2 font-semibold">
+          <Terminal className="w-4 h-4 text-[#38bdf8]" />
+          <span>CAREER TIMELINE // EXPERIENCE</span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-bold mb-16 font-grotesk text-iceSilver">
-          Experience & <span className="bg-gradient-to-r from-marigold to-neonRose bg-clip-text text-transparent">Operations</span>
+        <h1 className="text-2xl sm:text-3xl font-semibold mb-10 font-grotesk text-iceSilver">
+          Experience & <span className="text-[#38bdf8]">Contributions</span>
         </h1>
       </RevealOnScroll>
       

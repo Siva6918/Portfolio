@@ -54,7 +54,7 @@ const CertificationsPage = () => {
           <span className="tracking-widest uppercase font-bold">CREDENTIALS DOSSIER // VERIFIED ACCREDITATIONS</span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl font-bold mb-4 font-grotesk text-white">
+        <h1 className="text-2xl sm:text-3xl font-semibold mb-3 font-grotesk text-white">
           Certifications &{' '}
           <span className="bg-gradient-to-r from-marigold via-neonRose to-iceSilver bg-clip-text text-transparent">
             Accreditations

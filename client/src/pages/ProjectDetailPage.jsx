@@ -70,7 +70,7 @@ const ProjectDetailPage = () => {
             </>
           )}
         </div>
-        <h1 className="text-4xl sm:text-6xl font-bold font-grotesk text-white leading-tight">
+        <h1 className="text-2xl sm:text-4xl font-semibold font-grotesk text-white leading-tight">
           {project.title}
         </h1>
         <p className="text-xl sm:text-2xl text-editorial-textMuted max-w-3xl leading-relaxed">

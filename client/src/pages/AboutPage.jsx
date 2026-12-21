@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { getProfile, getEducation, getCodingProfiles, getAchievements, resolveMediaUrl } from '../services/api';
 import SkeletonLoader from '../components/common/SkeletonLoader';
 import RevealOnScroll from '../components/common/RevealOnScroll';
-import { ExternalLink, Trophy, Code2, Flame } from 'lucide-react';
+import { ExternalLink, Trophy, Code2, Terminal } from 'lucide-react';
 
 const AboutPage = () => {
   const [profile, setProfile] = useState(null);
@@ -39,12 +39,12 @@ const AboutPage = () => {
   return (
     <div className="section-container pt-32">
       <RevealOnScroll className="animate-fade-up">
-        <div className="flex items-center gap-2 text-xs font-mono text-marigold uppercase tracking-widest mb-2 font-bold">
-          <Flame className="w-4 h-4 text-neonRose fill-neonRose" />
-          <span>OPERATOR DOSSIER // BACKGROUND</span>
+        <div className="flex items-center gap-2 text-xs font-mono text-marigold uppercase tracking-widest mb-2 font-semibold">
+          <Terminal className="w-4 h-4 text-[#38bdf8]" />
+          <span>ENGINEER PROFILE // ABOUT</span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-bold mb-16 font-grotesk text-iceSilver">
-          About & <span className="bg-gradient-to-r from-marigold to-neonRose bg-clip-text text-transparent">Identity</span>
+        <h1 className="text-2xl sm:text-3xl font-semibold mb-10 font-grotesk text-iceSilver">
+          About &amp; <span className="text-[#38bdf8]">Background</span>
         </h1>
       </RevealOnScroll>
       

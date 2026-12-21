@@ -4,7 +4,7 @@ import { getProfile, getProjects, getExperience, getSkills, getNotes } from '../
 import SkeletonLoader from '../components/common/SkeletonLoader';
 import TextReveal from '../components/common/TextReveal';
 import ProjectsConvoy from '../components/common/ProjectsConvoy';
-import { ArrowRight, Terminal, Sparkles, Flame, Crosshair, Zap, ListFilter } from 'lucide-react';
+import { ArrowRight, Terminal, Sparkles, Code2, Crosshair, Zap, ListFilter } from 'lucide-react';
 
 // Simple hook: fires once when element enters viewport
 function useReveal(delay = 0) {
@@ -108,7 +108,7 @@ const HomePage = () => {
             <span className="font-mono text-xs text-neonRose font-bold uppercase w-48 flex items-center gap-1.5">
               <Crosshair className="w-3 h-3 text-neonRose" /> High APM & Focus:
             </span>
-            <span className="text-iceSilver text-sm">Competitive Free Fire Tactics · Rapid Problem Solving · Distributed Systems</span>
+            <span className="text-slate-200 text-sm">LLM Evaluation &amp; Rubric QA · Full-Stack Engineering · Distributed Systems</span>
           </div>
           <div className="flex flex-col sm:flex-row sm:items-center gap-2">
             <span className="font-mono text-xs text-iceSilver-dark uppercase w-48 flex items-center gap-1.5">
@@ -146,7 +146,7 @@ const HomePage = () => {
                 TACTICAL ARSENAL // FEATURED WORK
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold font-grotesk text-iceSilver flex items-center gap-2">
-                <Flame className="w-6 h-6 text-marigold fill-marigold" />
+                <Code2 className="w-5 h-5 text-[#38bdf8]" />
                 <span>Selected Work & Live Operations</span>
               </h2>
             </div>
