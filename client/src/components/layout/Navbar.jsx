@@ -326,12 +326,12 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* Logo with Free Fire Flame Vibe */}
-          <Link to="/" className="text-sm sm:text-lg font-bold font-grotesk tracking-widest text-iceSilver hover:text-marigold transition-colors flex items-center gap-2 shrink-0 group">
-            <div className="p-1.5 rounded-lg bg-gradient-to-tr from-marigold to-neonRose text-black shadow-md shadow-marigold/20 group-hover:scale-110 transition-transform hidden sm:flex">
-              <Flame className="w-4 h-4 fill-black" />
+          {/* Logo */}
+          <Link to="/" className="text-sm sm:text-base font-semibold font-grotesk tracking-wide text-slate-100 hover:text-[#38bdf8] transition-colors flex items-center gap-2 shrink-0 group">
+            <div className="p-1.5 rounded-lg bg-[#38bdf8]/15 border border-[#38bdf8]/30 text-[#38bdf8] group-hover:bg-[#38bdf8] group-hover:text-slate-950 transition-colors hidden sm:flex">
+              <Code2 className="w-4 h-4" />
             </div>
-            <span className="bg-gradient-to-r from-iceSilver via-white to-marigold bg-clip-text text-transparent font-extrabold">
+            <span className="font-bold">
               SIVA REDDY
             </span>
           </Link>
@@ -390,9 +390,9 @@ const Navbar = () => {
 
           <Link
             to="/contact"
-            className={`ml-1.5 px-3.5 py-1.5 rounded-md text-[11px] xl:text-xs font-mono uppercase tracking-wider font-bold transition-all duration-200 shadow-md ${isActive('/contact')
-                ? 'bg-gradient-to-r from-marigold to-neonRose text-black shadow-marigold/30'
-                : 'bg-gradient-to-r from-marigold to-neonRose text-black hover:opacity-90 hover:scale-105 active:scale-95'
+            className={`ml-1.5 px-3.5 py-1.5 rounded-md text-[11px] font-mono uppercase tracking-wider font-semibold transition-all duration-200 ${isActive('/contact')
+                ? 'bg-[#38bdf8] text-slate-950'
+                : 'bg-[#38bdf8]/90 text-slate-950 hover:bg-[#7dd3fc]'
               }`}
           >
             CONTACT
@@ -403,7 +403,7 @@ const Navbar = () => {
         <div className="flex lg:hidden items-center gap-3">
           <Link
             to="/contact"
-            className="px-3 py-1 rounded text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-marigold to-neonRose text-black"
+            className="px-3 py-1 rounded text-[11px] font-mono font-semibold uppercase tracking-wider bg-[#38bdf8] text-slate-950"
           >
             CONTACT
           </Link>

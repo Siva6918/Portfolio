@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Github, Linkedin, Mail, ArrowUp, Flame, Palette } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUp, Code2, Palette } from 'lucide-react';
 import { useAnalytics } from '../../context/AnalyticsContext';
 import { getProfile } from '../../services/api';
 
@@ -114,18 +114,18 @@ const Footer = () => {
   }
 
   return (
-    <footer className="w-full border-t border-[#242834] py-16 mt-20 bg-[#08080a]">
-      <div className="section-container !py-0 flex flex-col md:flex-row items-center justify-between gap-12">
+    <footer className="w-full border-t border-[#1f2937] py-12 mt-16 bg-[#0b0f19]">
+      <div className="section-container !py-0 flex flex-col md:flex-row items-center justify-between gap-10">
         
         <div className="flex flex-col items-center md:items-start">
           <div className="flex items-center gap-2 mb-2">
-            <Flame className="w-5 h-5 text-marigold fill-marigold" />
-            <h3 className="font-grotesk font-bold text-iceSilver tracking-widest uppercase text-xl">
-              {profile?.name || 'Venkata Siva Reddy'}
+            <Code2 className="w-5 h-5 text-[#38bdf8]" />
+            <h3 className="font-grotesk font-bold text-slate-100 tracking-wide uppercase text-lg">
+              {profile?.name || 'Venkatasiva Reddy Vasantha'}
             </h3>
           </div>
-          <p className="text-xs font-mono text-iceSilver-dark uppercase tracking-widest mb-6">
-            Software Engineer · Free Fire Clutch Tactician · RGMCET 2027
+          <p className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-5">
+            AI Evaluation Contributor · Software Engineer · RGMCET 2027
           </p>
           <div className="flex flex-wrap gap-4 text-xs font-mono text-iceSilver-dark uppercase">
             {internalLinks.map(link => (

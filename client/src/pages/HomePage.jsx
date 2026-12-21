@@ -65,39 +65,39 @@ const HomePage = () => {
   }, []);
 
   return (
-    <div className="section-container pt-32">
+    <div className="section-container pt-24">
 
-      {/* ─── HERO SECTION: Free Fire & Tactical Engineering Vibe ─── */}
+      {/* ─── HERO SECTION: Clean Software Engineer & AI Evaluation UI ─── */}
       <div>
-        {/* Gamer & Survivor Badges */}
-        <div className="flex flex-wrap items-center gap-3 mb-6 animate-fade-in">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-neonRose/15 text-neonRose border border-neonRose/40 shadow-[0_0_15px_rgba(244,63,94,0.3)]">
-            <Flame className="w-3.5 h-3.5 text-neonRose fill-neonRose animate-pulse" />
-            FREE FIRE CLUTCH GAMER & DEV
+        {/* Role & Track Badges */}
+        <div className="flex flex-wrap items-center gap-2.5 mb-5 animate-fade-in">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-medium uppercase tracking-wider bg-[#38bdf8]/10 text-[#38bdf8] border border-[#38bdf8]/30">
+            <Terminal className="w-3.5 h-3.5 text-[#38bdf8]" />
+            AI EVALUATION &amp; FULL STACK ENGINEER
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-marigold/15 text-marigold border border-marigold/40">
-            <Crosshair className="w-3.5 h-3.5 text-marigold" />
-            HIGH APM // TACTICAL ARCHITECT
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-medium uppercase tracking-wider bg-slate-800/80 text-slate-300 border border-slate-700">
+            <Sparkles className="w-3.5 h-3.5 text-[#818cf8]" />
+            400+ CODING PROBLEMS · RGMCET &apos;27
           </span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold max-w-4xl leading-tight mb-8 text-iceSilver animate-fade-in">
-          I am a software engineer building{' '}
-          <span className="bg-gradient-to-r from-marigold via-neonRose to-iceSilver bg-clip-text text-transparent">
-            scalable web applications & intelligent AI systems.
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold max-w-3xl leading-snug mb-5 text-slate-100 animate-fade-in">
+          Software Engineer building{' '}
+          <span className="text-[#38bdf8]">
+            scalable web applications &amp; reliable AI systems.
           </span>
         </h1>
 
-        <p className="text-iceSilver-dark font-mono text-sm max-w-2xl leading-relaxed mb-16 uppercase tracking-wider animate-fade-in" style={{ animationDelay: '150ms' }}>
+        <p className="text-slate-400 text-sm sm:text-base max-w-2xl leading-relaxed mb-10 animate-fade-in" style={{ animationDelay: '150ms' }}>
           {loading ? (
             <span className="opacity-40">Loading profile...</span>
           ) : (
-            <>{profile?.role} based in {profile?.location}. {profile?.degree} {profile?.branch} student.</>
+            <>{profile?.role} based in {profile?.location}. {profile?.college || 'RGMCET'} CSE (graduating 2027, CGPA {profile?.cgpa || '8.1'}/10).</>
           )}
         </p>
 
-        {/* Status Lines with Free Fire & Tactical styling */}
-        <div className="space-y-6 mb-16 border-l-2 pl-6 border-gradient-to-b from-marigold to-neonRose animate-fade-in" style={{ animationDelay: '200ms', borderColor: '#f59e0b' }}>
+        {/* Status Lines */}
+        <div className="space-y-4 mb-12 border-l-2 pl-5 border-[#38bdf8]/60 animate-fade-in" style={{ animationDelay: '200ms' }}>
           <div className="flex flex-col sm:flex-row sm:items-center gap-2">
             <span className="font-mono text-xs text-marigold font-bold uppercase w-48 flex items-center gap-1.5">
               <Zap className="w-3 h-3 text-marigold" /> Currently Building:
