@@ -89,10 +89,74 @@ api.interceptors.request.use((config) => {
   return config;
 }, (error) => Promise.reject(error));
 
+const mergeResumeData = (url, payload) => {
+  if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
+    return payload;
+  }
+  if (!payload || !payload.data) return payload;
+
+  if (url === '/profile' && typeof payload.data === 'object' && !Array.isArray(payload.data)) {
+    const live = payload.data;
+    const rawGh = live.socials?.github || live.github;
+    const safeGithub =
+      rawGh && !rawGh.toLowerCase().includes('github.com/vasanreddy')
+        ? rawGh
+        : fallbackProfile.github;
+    return {
+      ...payload,
+      data: {
+        ...fallbackProfile,
+        ...live,
+        name: fallbackProfile.name,
+        role: fallbackProfile.role,
+        headline: fallbackProfile.headline,
+        bio: fallbackProfile.bio,
+        shortBio: fallbackProfile.shortBio,
+        email: fallbackProfile.email,
+        github: safeGithub,
+        socials: {
+          ...fallbackProfile.socials,
+          ...(live.socials || {}),
+          github: safeGithub,
+        },
+        stats: {
+          ...fallbackProfile.stats,
+          ...(live.stats || {}),
+          codingProblems: '400+',
+        },
+      },
+    };
+  }
+
+  const keyFor = {
+    '/experience': (item) => `${(item.role || '').toLowerCase()}::${(item.company || '').toLowerCase()}`,
+    '/skills': (item) => (item.name || '').toLowerCase(),
+    '/projects': (item) => (item.slug || item.title || '').toLowerCase(),
+    '/certifications': (item) => (item.title || '').toLowerCase(),
+    '/achievements': (item) => (item.title || '').toLowerCase(),
+  };
+
+  const matched = Object.keys(keyFor).find((k) => url === k || url.startsWith(`${k}?`));
+  if (matched && Array.isArray(payload.data) && Array.isArray(FALLBACK_MAP[matched])) {
+    const getKey = keyFor[matched];
+    const fallbackItems = FALLBACK_MAP[matched];
+    const existingKeys = new Set(payload.data.map(getKey));
+    const missing = fallbackItems.filter((item) => !existingKeys.has(getKey(item)));
+    // Put new resume items first so Outlier AI, CareerGPT, AI skills, etc. appear prominently
+    return {
+      ...payload,
+      data: [...missing, ...payload.data],
+    };
+  }
+
+  return payload;
+};
+
 // Response interceptor: Cache successful GET requests and resolve cached/fallback data on network timeout
 api.interceptors.response.use(
   (response) => {
     if (response.config.method === 'get' && response.data) {
+      response.data = mergeResumeData(response.config.url || '', response.data);
       try {
         const cacheKey = `siva_cache_${response.config.url}`;
         localStorage.setItem(cacheKey, JSON.stringify(response.data));
@@ -108,7 +172,7 @@ api.interceptors.response.use(
       try {
         const cached = localStorage.getItem(`siva_cache_${url}`);
         if (cached) {
-          return Promise.resolve({ data: JSON.parse(cached), status: 200, statusText: 'OK (Cached)' });
+          return Promise.resolve({ data: mergeResumeData(url, JSON.parse(cached)), status: 200, statusText: 'OK (Cached)' });
         }
       } catch (e) {}
 
