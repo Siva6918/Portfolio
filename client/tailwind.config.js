@@ -48,8 +48,9 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-        grotesk: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        grotesk: ['Cormorant Garamond', 'Georgia', 'serif'],
+        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'monospace']
       }
     },

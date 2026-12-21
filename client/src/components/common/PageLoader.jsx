@@ -3,24 +3,21 @@ import React, { useEffect, useState, useRef } from 'react';
 /* ────────────────────────────────────────────
    Shared Shell
 ──────────────────────────────────────────── */
-const Shell = ({ accent = '#f59e0b', progress, exiting, title, icon, children }) => (
+const Shell = ({ accent = '#38bdf8', progress, exiting, title, icon, children }) => (
   <div
     className={`fixed inset-0 z-[9998] flex items-center justify-center transition-opacity duration-350 ${
       exiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
     }`}
-    style={{ background: '#08080a' }}
+    style={{ background: '#0b0f19' }}
   >
     {/* Progress bar */}
     <div className="absolute top-0 left-0 right-0 h-[2px] bg-white/5">
-      <div className="h-full transition-all duration-200 ease-out shadow-[0_0_8px_rgba(245,158,11,0.5)]" style={{ width: `${progress}%`, background: accent }} />
-      <div className="absolute top-0 h-[2px] w-20 blur-sm transition-all duration-200" style={{
-        left: `max(0px, ${progress}% - 80px)`, background: accent,
-      }} />
+      <div className="h-full transition-all duration-200 ease-out" style={{ width: `${progress}%`, background: accent }} />
     </div>
 
-    <div className="w-full max-w-sm mx-4 bg-[#101016] border border-[#242834] rounded-2xl overflow-hidden shadow-2xl">
+    <div className="w-full max-w-sm mx-4 bg-[#111827] border border-slate-800 rounded-xl overflow-hidden shadow-2xl">
       {/* Header */}
-      <div className="flex items-center gap-2.5 px-4 py-3 border-b border-[#242834] bg-[#0c0c12]">
+      <div className="flex items-center gap-2.5 px-4 py-3 border-b border-slate-800 bg-[#0f172a]">
         <span className="text-base">{icon}</span>
         <span className="font-mono text-[10px] tracking-widest uppercase font-bold" style={{ color: accent }}>{title}</span>
         <div className="ml-auto flex gap-1.5">
@@ -39,8 +36,8 @@ const Shell = ({ accent = '#f59e0b', progress, exiting, title, icon, children })
       </div>
 
       {/* Footer */}
-      <div className="px-4 py-2.5 border-t border-[#242834] bg-[#0c0c12] flex justify-between">
-        <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest font-bold">TELEMETRY SYNC…</span>
+      <div className="px-4 py-2.5 border-t border-slate-800 bg-[#0f172a] flex justify-between">
+        <span className="font-mono text-[9px] text-slate-500 uppercase tracking-widest font-bold">LOADING…</span>
         <span className="font-mono text-[9px] font-bold" style={{ color: accent }}>{progress}%</span>
       </div>
     </div>
@@ -316,17 +313,17 @@ const DefaultLoader = ({ accent, progress, exiting }) => {
    Route → Loader map
 ──────────────────────────────────────────── */
 const ROUTE_MAP = {
-  '/about':            { Loader: AboutLoader,           accent: '#f59e0b' },
-  '/work':             { Loader: WorkLoader,             accent: '#f59e0b' },
-  '/experience':       { Loader: ExperienceLoader,       accent: '#f43f5e' },
-  '/skills':           { Loader: SkillsLoader,           accent: '#fbbf24' },
-  '/certifications':   { Loader: CertificationsLoader,   accent: '#e2e8f0' },
-  '/achievements':     { Loader: AchievementsLoader,     accent: '#f59e0b' },
-  '/notes':            { Loader: NotesLoader,             accent: '#fb7185' },
-  '/contact':          { Loader: ContactLoader,           accent: '#f43f5e' },
-  '/resume':           { Loader: ResumeLoader,            accent: '#e2e8f0' },
-  '/now':              { Loader: NowLoader,               accent: '#f59e0b' },
-  '/playground':       { Loader: PlaygroundLoader,        accent: '#f43f5e' },
+  '/about':            { Loader: AboutLoader,           accent: '#38bdf8' },
+  '/work':             { Loader: WorkLoader,             accent: '#38bdf8' },
+  '/experience':       { Loader: ExperienceLoader,       accent: '#818cf8' },
+  '/skills':           { Loader: SkillsLoader,           accent: '#38bdf8' },
+  '/certifications':   { Loader: CertificationsLoader,   accent: '#cbd5e1' },
+  '/achievements':     { Loader: AchievementsLoader,     accent: '#38bdf8' },
+  '/notes':            { Loader: NotesLoader,             accent: '#818cf8' },
+  '/contact':          { Loader: ContactLoader,           accent: '#38bdf8' },
+  '/resume':           { Loader: ResumeLoader,            accent: '#cbd5e1' },
+  '/now':              { Loader: NowLoader,               accent: '#38bdf8' },
+  '/playground':       { Loader: PlaygroundLoader,        accent: '#818cf8' },
 };
 
 /* ────────────────────────────────────────────
@@ -338,9 +335,9 @@ const PageLoader = ({ onDone, pathname = '/' }) => {
   if (pathname.startsWith('/work/')) route = '/work/:slug';
   if (pathname.startsWith('/notes/') && pathname !== '/notes') route = '/notes/:slug';
 
-  const { Loader = DefaultLoader, accent = '#f59e0b' } =
-    route === '/work/:slug' ? { Loader: ProjectDetailLoader, accent: '#f59e0b' } :
-    route === '/notes/:slug' ? { Loader: BlogPostLoader, accent: '#fb7185' } :
+  const { Loader = DefaultLoader, accent = '#38bdf8' } =
+    route === '/work/:slug' ? { Loader: ProjectDetailLoader, accent: '#38bdf8' } :
+    route === '/notes/:slug' ? { Loader: BlogPostLoader, accent: '#818cf8' } :
     ROUTE_MAP[route] || {};
 
   const [progress, setProgress] = useState(0);

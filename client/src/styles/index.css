@@ -29,12 +29,12 @@
   html {
     scroll-behavior: smooth;
     background-color: rgb(var(--color-bg));
-    font-size: 13.5px;
+    font-size: 16px;
   }
   
   @media (max-width: 640px) {
     html {
-      font-size: 13px;
+      font-size: 14px;
     }
   }
   
@@ -44,12 +44,18 @@
   }
 
   body {
-    @apply bg-editorial-bg text-editorial-textMain font-grotesk min-h-screen w-full overflow-x-hidden transition-colors duration-200;
+    @apply bg-editorial-bg text-editorial-textMain font-sans min-h-screen w-full overflow-x-hidden transition-colors duration-200;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  h1, h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
     letter-spacing: -0.02em;
+    color: #f1f5f9;
+  }
+
+  h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.015em;
     color: #f1f5f9;
   }
 }
